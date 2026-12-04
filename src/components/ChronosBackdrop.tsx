@@ -82,19 +82,17 @@ export function ChronosBackdrop() {
             strokeOpacity="0.65"
           />
 
-          {/* 60 Precision Degree / Minute Ticks */}
+          {/* 60 Precision Degree / Minute Ticks (integer coordinates + rotate for exact SSR/client parity) */}
           {Array.from({ length: 60 }).map((_, idx) => {
-            const angle = (idx * 6 * Math.PI) / 180;
             const isMajor = idx % 5 === 0;
-            const r1 = isMajor ? 250 : 260;
-            const r2 = 278;
             return (
               <line
                 key={idx}
-                x1={300 + r1 * Math.cos(angle)}
-                y1={300 + r1 * Math.sin(angle)}
-                x2={300 + r2 * Math.cos(angle)}
-                y2={300 + r2 * Math.sin(angle)}
+                x1="300"
+                y1={isMajor ? 50 : 40}
+                x2="300"
+                y2="22"
+                transform={`rotate(${idx * 6} 300 300)`}
                 stroke={isMajor ? "#D4A843" : "#94A3B8"}
                 strokeWidth={isMajor ? "2" : "0.85"}
               />
@@ -102,20 +100,18 @@ export function ChronosBackdrop() {
           })}
 
           {/* Gear Teeth Along Outer Rim */}
-          {Array.from({ length: 36 }).map((_, idx) => {
-            const angle = (idx * 10 * Math.PI) / 180;
-            return (
-              <line
-                key={`tooth-${idx}`}
-                x1={300 + 282 * Math.cos(angle)}
-                y1={300 + 282 * Math.sin(angle)}
-                x2={300 + 292 * Math.cos(angle)}
-                y2={300 + 292 * Math.sin(angle)}
-                stroke="#D4A843"
-                strokeWidth="3.5"
-              />
-            );
-          })}
+          {Array.from({ length: 36 }).map((_, idx) => (
+            <line
+              key={`tooth-${idx}`}
+              x1="300"
+              y1="18"
+              x2="300"
+              y2="8"
+              transform={`rotate(${idx * 10} 300 300)`}
+              stroke="#D4A843"
+              strokeWidth="3.5"
+            />
+          ))}
 
           {/* Cardinal Roman Numerals */}
           <text
@@ -189,21 +185,19 @@ export function ChronosBackdrop() {
             strokeOpacity="0.65"
           />
           <circle cx="300" cy="300" r="88" stroke="#D4A843" strokeWidth="1.2" />
-          {Array.from({ length: 8 }).map((_, idx) => {
-            const angle = (idx * 45 * Math.PI) / 180;
-            return (
-              <line
-                key={`spoke-${idx}`}
-                x1={300 + 36 * Math.cos(angle)}
-                y1={300 + 36 * Math.sin(angle)}
-                x2={300 + 190 * Math.cos(angle)}
-                y2={300 + 190 * Math.sin(angle)}
-                stroke="#D4A843"
-                strokeWidth="0.9"
-                strokeOpacity="0.55"
-              />
-            );
-          })}
+          {Array.from({ length: 8 }).map((_, idx) => (
+            <line
+              key={`spoke-${idx}`}
+              x1="300"
+              y1="264"
+              x2="300"
+              y2="110"
+              transform={`rotate(${idx * 45} 300 300)`}
+              stroke="#D4A843"
+              strokeWidth="0.9"
+              strokeOpacity="0.55"
+            />
+          ))}
         </svg>
 
         {/* Sweeping Temporal Cyan Second-Hand */}
@@ -244,20 +238,18 @@ export function ChronosBackdrop() {
           strokeDasharray="10 6"
         />
         <circle cx="210" cy="210" r="92" stroke="#D4A843" strokeWidth="1.2" />
-        {Array.from({ length: 24 }).map((_, idx) => {
-          const angle = (idx * 15 * Math.PI) / 180;
-          return (
-            <line
-              key={idx}
-              x1={210 + 185 * Math.cos(angle)}
-              y1={210 + 185 * Math.sin(angle)}
-              x2={210 + 200 * Math.cos(angle)}
-              y2={210 + 200 * Math.sin(angle)}
-              stroke="#D4A843"
-              strokeWidth="3"
-            />
-          );
-        })}
+        {Array.from({ length: 24 }).map((_, idx) => (
+          <line
+            key={idx}
+            x1="210"
+            y1="25"
+            x2="210"
+            y2="10"
+            transform={`rotate(${idx * 15} 210 210)`}
+            stroke="#D4A843"
+            strokeWidth="3"
+          />
+        ))}
       </svg>
     </div>
   );
