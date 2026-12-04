@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PitchCraft
+
+**PITCH CRAFT** — *Tantra Utsav • 1-Hour Technical Idea-Pitching Competition*
+
+A responsive Next.js (App Router) + TypeScript + Tailwind CSS challenge hub styled around a **Time / Chronos ("Time Machine")** theme.
+
+## Features
+- **Chronos Aesthetic & Animated Astrolabe Backdrop:** Deep Temporal Obsidian (`#07090E`), smoked-glass Chrono-Capsules (`#0F1420`), brushed brass (`#D4A843`), and temporal cyan (`#38BDF8`) highlights.
+- **1-Hour Chronometer & Temporal Sprint Track:** Live demo countdown clock (`01 : 00 : 00`) and 4-stage timeline (`60 MIN` Research & Deck Creation → `15 MIN` Submission → `05 MIN` Pitch → `02 MIN` Judges' Q&A).
+- **15 Official Problem Statements (`PC-AI-01` – `PC-OI-01`):** Domain filters (`AI / ML`, `DATA SCIENCE`, `CYBERSECURITY`, `WEB & APP DEV`, `OPEN INNOVATION`), live search, and dark Chronometer Problem Brief modal with `Copy Brief`.
+- **Mandatory 10-Slide PPT Architecture:** Dedicated navigation & interactive 10-slide visual blueprint with `Copy 10-Slide Outline`, presentation rules checklist, and 100-mark judging rubric bars.
+- **Sprint Rules Modal:** Switchable modal covering sprint clauses, AI prohibition policy, 100-mark rubric, and 10-slide structure.
+- **Timekeeper's Log (`/admin`):** Auth-gated organizer portal persisted in `localStorage` to toggle `Active`/`Hidden` status, edit or add statements, preview briefs, and reset to the official 15 problem statements.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open [http://localhost:3000](http://localhost:3000) in your browser, or visit [http://localhost:3000/admin](http://localhost:3000/admin) for the Timekeeper's Control Room.
