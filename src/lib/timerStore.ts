@@ -15,6 +15,8 @@ export interface SprintTimerState {
 export interface SprintTimerSnapshot extends SprintTimerState {
   serverNowMs: number;
   isCompleted: boolean;
+  storageBackend: "redis" | "local-file";
+  isServerlessWithoutKv: boolean;
 }
 
 export const DEFAULT_SPRINT_SECONDS = 3600; // 60 minutes
@@ -40,7 +42,7 @@ function getTimerFilePaths(): string[] {
   ];
 }
 
-function getRedisConfig(): { url: string; token: string } | null {
+export function getRedisConfig(): { url: string; token: string } | null {
   const url =
     process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token =
@@ -85,26 +87,26 @@ function sanitizeState(raw: unknown): SprintTimerState {
 }
 
 function readLocalState(): SprintTimerState {
-  if (globalThis.__pitchcraftTimerState) {
-    return globalThis.__pitchcraftTimerState;
-  }
+  let newest: SprintTimerState = globalThis.__pitchcraftTimerState
+    ? { ...globalThis.__pitchcraftTimerState }
+    : { ...DEFAULT_STATE };
 
   for (const filePath of getTimerFilePaths()) {
     try {
       if (fs.existsSync(filePath)) {
         const content = fs.readFileSync(filePath, "utf8");
         const parsed = sanitizeState(JSON.parse(content));
-        globalThis.__pitchcraftTimerState = parsed;
-        return parsed;
+        if (parsed.updatedAtMs >= newest.updatedAtMs) {
+          newest = parsed;
+        }
       }
     } catch {
       // Try next path
     }
   }
 
-  const initial = { ...DEFAULT_STATE };
-  globalThis.__pitchcraftTimerState = initial;
-  return initial;
+  globalThis.__pitchcraftTimerState = newest;
+  return newest;
 }
 
 function writeLocalState(next: SprintTimerState): void {
@@ -124,10 +126,13 @@ export async function readTimerState(): Promise<SprintTimerState> {
   const redis = getRedisConfig();
   if (redis) {
     try {
-      const res = await fetch(`${redis.url}/get/${encodeURIComponent(REDIS_KEY)}`, {
-        headers: { Authorization: `Bearer ${redis.token}` },
-        cache: "no-store",
-      });
+      const res = await fetch(
+        `${redis.url}/get/${encodeURIComponent(REDIS_KEY)}`,
+        {
+          headers: { Authorization: `Bearer ${redis.token}` },
+          cache: "no-store",
+        }
+      );
       if (res.ok) {
         const json = (await res.json()) as { result?: string | null };
         if (json.result) {
@@ -163,8 +168,13 @@ export async function writeTimerState(next: SprintTimerState): Promise<void> {
   }
 }
 
-export function buildTimerSnapshot(state: SprintTimerState): SprintTimerSnapshot {
+export function buildTimerSnapshot(
+  state: SprintTimerState
+): SprintTimerSnapshot {
   const serverNowMs = Date.now();
+  const hasRedis = Boolean(getRedisConfig());
+  const isServerlessWithoutKv = !hasRedis && process.env.VERCEL === "1";
+
   let remainingSeconds = state.remainingSeconds;
   let isCompleted = false;
 
@@ -183,5 +193,7 @@ export function buildTimerSnapshot(state: SprintTimerState): SprintTimerSnapshot
     remainingSeconds,
     serverNowMs,
     isCompleted,
+    storageBackend: hasRedis ? "redis" : "local-file",
+    isServerlessWithoutKv,
   };
 }

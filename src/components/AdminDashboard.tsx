@@ -282,6 +282,14 @@ export function AdminDashboard() {
                 participant who opens the site later automatically receives the
                 exact remaining time.
               </p>
+              {timerSnapshot.isServerlessWithoutKv && (
+                <p className="mt-2 rounded border border-[#EF4444]/40 bg-[#991B1B]/20 px-2.5 py-1.5 font-mono text-[11px] text-[#FCA5A5]">
+                  Vercel Serverless detected without KV/Redis: connect Upstash
+                  Redis (<code>KV_REST_API_URL</code> &amp;{" "}
+                  <code>KV_REST_API_TOKEN</code>) in Vercel Storage so all
+                  serverless instances share the same live timer.
+                </p>
+              )}
             </div>
           </div>
 

@@ -27,6 +27,8 @@ const INITIAL_TIMER_SNAPSHOT: SprintTimerSnapshot = {
   updatedAtMs: 0,
   serverNowMs: 0,
   isCompleted: false,
+  storageBackend: "local-file",
+  isServerlessWithoutKv: false,
 };
 
 interface TimerSyncState {
