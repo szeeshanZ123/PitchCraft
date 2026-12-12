@@ -4,11 +4,15 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  Clock,
   Eye,
   EyeOff,
   LogOut,
+  Pause,
   Pencil,
+  Play,
   Plus,
+  Radio,
   RotateCcw,
   Search,
   Trash2,
@@ -16,6 +20,7 @@ import {
 import { useAppStore } from "@/components/AppProviders";
 import { AdminStatementModal } from "@/components/AdminStatementModal";
 import { ProblemDetailModal } from "@/components/ProblemDetailModal";
+import { formatChronoTime } from "@/components/TemporalHud";
 import { DOMAIN_CATEGORIES } from "@/data/problemStatements";
 import {
   DomainCategory,
@@ -32,6 +37,9 @@ export function AdminDashboard() {
     deleteStatement,
     resetToOfficial,
     logoutAdmin,
+    timerSnapshot,
+    secondsLeft,
+    controlTimer,
   } = useAppStore();
 
   const [searchQuery, setSearchQuery] = useState("");
@@ -47,13 +55,14 @@ export function AdminDashboard() {
   const [previewStatement, setPreviewStatement] =
     useState<ProblemStatement | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [timerBusy, setTimerBusy] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => {
       setToastMessage((curr) => (curr === msg ? null : curr));
-    }, 2600);
+    }, 2800);
   };
 
   const activeCount = useMemo(
@@ -61,6 +70,30 @@ export function AdminDashboard() {
     [statements]
   );
   const hiddenCount = statements.length - activeCount;
+
+  const isTimerRunning = timerSnapshot.status === "running" && secondsLeft > 0;
+  const isTimerPaused = timerSnapshot.status === "paused" && secondsLeft > 0;
+  const isTimerComplete =
+    secondsLeft === 0 && timerSnapshot.status !== "idle";
+
+  const handleTimerAction = async (action: "start" | "pause" | "reset") => {
+    setTimerBusy(true);
+    const res = await controlTimer(action);
+    setTimerBusy(false);
+    if (!res.ok) {
+      showToast(res.error || "Failed to update timer.");
+      return;
+    }
+    if (action === "start") {
+      showToast(
+        "Global 1-Hour Sprint Timer started! All participant devices are now synced."
+      );
+    } else if (action === "pause") {
+      showToast("Global Sprint Timer paused across all devices.");
+    } else {
+      showToast("Global Sprint Timer reset to 01 : 00 : 00.");
+    }
+  };
 
   const filtered = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -120,8 +153,8 @@ export function AdminDashboard() {
               TIMEKEEPER&apos;S CONTROL ROOM
             </h1>
             <p className="mt-1 text-xs text-[#94A3B8] sm:text-sm">
-              Toggle live visibility, edit briefs or focus areas, add wildcard
-              prompts, or reset to the official 15 Pitch Craft challenges.
+              Control the global 1-hour sprint countdown across all devices,
+              toggle live PS visibility, or edit briefs.
             </p>
           </div>
 
@@ -168,7 +201,7 @@ export function AdminDashboard() {
 
             <button
               type="button"
-              onClick={logoutAdmin}
+              onClick={() => void logoutAdmin()}
               className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#EF4444]/45 bg-[#991B1B]/20 px-3 py-2 font-mono text-xs font-semibold text-[#FCA5A5] transition-colors hover:bg-[#991B1B]/35"
             >
               <LogOut className="h-3.5 w-3.5" />
@@ -202,6 +235,98 @@ export function AdminDashboard() {
             <p className="mt-0.5 font-mono text-xl font-bold text-[#D4A843]">
               {hiddenCount}
             </p>
+          </div>
+        </div>
+      </div>
+
+      {/* Global Sprint Chronometer Control Panel (Admin-Only) */}
+      <div className="mt-6 rounded-xl border border-[#38BDF8]/35 bg-[#0D1628]/90 p-5 shadow-[0_18px_48px_rgba(0,0,0,0.65)] backdrop-blur-md sm:p-6">
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#38BDF8]/50 bg-[#07090E] text-[#38BDF8] shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+              <Clock className="h-6 w-6" />
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-serif text-base font-bold tracking-wider text-[#D4A843] uppercase sm:text-lg">
+                  GLOBAL SPRINT CHRONOMETER
+                </h2>
+                <span
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase ${
+                    isTimerRunning
+                      ? "border-[#38BDF8]/50 bg-[#38BDF8]/15 text-[#7DD3FC]"
+                      : isTimerPaused
+                        ? "border-[#D4A843]/50 bg-[#D4A843]/15 text-[#FDE68A]"
+                        : isTimerComplete
+                          ? "border-[#EF4444]/50 bg-[#991B1B]/25 text-[#FCA5A5]"
+                          : "border-[#64748B]/40 bg-[#07090E] text-[#94A3B8]"
+                  }`}
+                >
+                  <Radio
+                    className={`h-3 w-3 ${isTimerRunning ? "animate-pulse" : ""}`}
+                  />
+                  <span>
+                    {isTimerRunning
+                      ? "LIVE ON ALL DEVICES"
+                      : isTimerPaused
+                        ? "PAUSED"
+                        : isTimerComplete
+                          ? "COMPLETE"
+                          : "IDLE"}
+                  </span>
+                </span>
+              </div>
+
+              <p className="mt-1 text-xs text-[#CBD5E1]">
+                Only Timekeepers can start, pause, or reset the clock. Any
+                participant who opens the site later automatically receives the
+                exact remaining time.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="rounded-lg border border-[#D4A843]/30 bg-[#07090E] px-4 py-2 font-mono text-2xl font-bold tracking-wider text-[#38BDF8] sm:text-3xl">
+              {formatChronoTime(secondsLeft)}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              {isTimerRunning ? (
+                <button
+                  type="button"
+                  disabled={timerBusy}
+                  onClick={() => void handleTimerAction("pause")}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D4A843]/60 bg-[#D4A843]/15 px-3.5 py-2.5 font-mono text-xs font-bold tracking-wider text-[#FDE68A] uppercase transition-colors hover:bg-[#D4A843]/25 disabled:opacity-50"
+                >
+                  <Pause className="h-3.5 w-3.5" />
+                  <span>Pause Timer</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  disabled={timerBusy}
+                  onClick={() => void handleTimerAction("start")}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md bg-[#38BDF8] px-4 py-2.5 font-mono text-xs font-bold tracking-wider text-[#07090E] uppercase shadow-[0_0_20px_rgba(56,189,248,0.3)] transition-colors hover:bg-[#7DD3FC] disabled:opacity-50"
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  <span>
+                    {isTimerPaused
+                      ? "Resume Sprint Timer"
+                      : "Start 1-Hour Sprint"}
+                  </span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                disabled={timerBusy}
+                onClick={() => void handleTimerAction("reset")}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D4A843]/40 bg-[#07090E] px-3.5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#D4A843] uppercase transition-colors hover:border-[#D4A843] hover:bg-[#D4A843]/10 disabled:opacity-50"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Reset (60:00)</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

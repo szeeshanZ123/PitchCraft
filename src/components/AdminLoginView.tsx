@@ -18,23 +18,18 @@ export function AdminLoginView() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-    const ok = loginAdmin(email, password);
-    if (!ok) {
-      setError(
-        "Invalid Timekeeper credentials. Use admin@tantrautsav.in / pitchcraft2026."
-      );
+    setSubmitting(true);
+    const result = await loginAdmin(email, password);
+    setSubmitting(false);
+    if (!result.ok) {
+      setError(result.error || "Invalid Timekeeper credentials.");
     }
-  };
-
-  const handleQuickFill = () => {
-    setEmail("admin@tantrautsav.in");
-    setPassword("pitchcraft2026");
-    setError("");
   };
 
   return (
@@ -63,7 +58,8 @@ export function AdminLoginView() {
             TIMEKEEPER&apos;S LOG LOGIN
           </h1>
           <p className="mt-1.5 text-xs text-[#94A3B8] sm:text-sm">
-            Admin portal to manage the 15 Problem Statements
+            Organizer portal to control the live sprint clock &amp; 15 Problem
+            Statements
           </p>
         </div>
 
@@ -84,7 +80,7 @@ export function AdminLoginView() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@tantrautsav.in"
+                placeholder="Enter Timekeeper email"
                 className="w-full rounded-md border border-[#D4A843]/35 bg-[#07090E] py-2.5 pl-9 pr-3 text-sm text-[#F8FAFC] placeholder-[#475569] transition-colors focus:border-[#38BDF8] focus:outline-none"
               />
             </div>
@@ -131,27 +127,20 @@ export function AdminLoginView() {
 
           <button
             type="submit"
-            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#D4A843] px-4 py-3 font-mono text-xs font-bold tracking-wider text-[#07090E] uppercase shadow-[0_6px_22px_rgba(212,168,67,0.3)] transition-colors hover:bg-[#F59E0B]"
+            disabled={submitting}
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#D4A843] px-4 py-3 font-mono text-xs font-bold tracking-wider text-[#07090E] uppercase shadow-[0_6px_22px_rgba(212,168,67,0.3)] transition-colors hover:bg-[#F59E0B] disabled:cursor-not-allowed disabled:opacity-60"
           >
             <ShieldCheck className="h-4 w-4" />
-            <span>ENTER TIMEKEEPER&apos;S CONTROL ROOM</span>
+            <span>
+              {submitting
+                ? "AUTHENTICATING..."
+                : "ENTER TIMEKEEPER'S CONTROL ROOM"}
+            </span>
           </button>
         </form>
 
-        {/* Subtle testing hint */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#D4A843]/25 bg-[#07090E] px-3 py-2 font-mono text-[11px] text-[#64748B]">
-          <span>
-            Demo:{" "}
-            <span className="text-[#94A3B8]">admin@tantrautsav.in</span> /{" "}
-            <span className="text-[#94A3B8]">pitchcraft2026</span>
-          </span>
-          <button
-            type="button"
-            onClick={handleQuickFill}
-            className="cursor-pointer font-semibold text-[#38BDF8] underline-offset-2 hover:underline"
-          >
-            Auto-fill
-          </button>
+        <div className="mt-5 rounded-md border border-[#D4A843]/20 bg-[#07090E] px-3 py-2 text-center font-mono text-[11px] text-[#64748B]">
+          Authorized Tantra Utsav Pitch Craft Timekeepers only.
         </div>
       </div>
     </div>

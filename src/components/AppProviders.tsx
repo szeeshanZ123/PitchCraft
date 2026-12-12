@@ -4,18 +4,36 @@ import React, {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   useSyncExternalStore,
 } from "react";
 import { OFFICIAL_PROBLEM_STATEMENTS } from "@/data/problemStatements";
+import type { SprintTimerSnapshot } from "@/lib/timerStore";
 import { ProblemStatement, ProblemStatus } from "@/types/problem";
 
 const STORAGE_KEY = "pitchcraft_problem_statements_v1";
-const ADMIN_AUTH_KEY = "pitchcraft_admin_authenticated_v1";
 const STORE_EVENT = "pitchcraft-local-store-change";
+const TIMER_CHANNEL = "pitchcraft_timer_sync";
 
 export type RulesModalTab = "rules" | "slides";
+
+const INITIAL_TIMER_SNAPSHOT: SprintTimerSnapshot = {
+  status: "idle",
+  durationSeconds: 3600,
+  remainingSeconds: 3600,
+  endsAtMs: null,
+  updatedAtMs: 0,
+  serverNowMs: 0,
+  isCompleted: false,
+};
+
+interface TimerSyncState {
+  snapshot: SprintTimerSnapshot;
+  clockOffsetMs: number;
+  nowMs: number;
+}
 
 interface AppContextValue {
   statements: ProblemStatement[];
@@ -27,8 +45,19 @@ interface AppContextValue {
   deleteStatement: (id: string) => void;
   resetToOfficial: () => void;
   isAdminAuthenticated: boolean;
-  loginAdmin: (email: string, password: string) => boolean;
-  logoutAdmin: () => void;
+  authChecked: boolean;
+  loginAdmin: (
+    email: string,
+    password: string
+  ) => Promise<{ ok: boolean; error?: string }>;
+  logoutAdmin: () => Promise<void>;
+  timerSnapshot: SprintTimerSnapshot;
+  secondsLeft: number;
+  timerLoading: boolean;
+  controlTimer: (
+    action: "start" | "pause" | "reset",
+    durationMinutes?: number
+  ) => Promise<{ ok: boolean; error?: string }>;
   rulesModalOpen: boolean;
   rulesModalTab: RulesModalTab;
   openRulesModal: (tab?: RulesModalTab) => void;
@@ -70,15 +99,6 @@ function getStatementsSnapshot(): string | null {
   }
 }
 
-function getAuthSnapshot(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return window.localStorage.getItem(ADMIN_AUTH_KEY) === "true";
-  } catch {
-    return false;
-  }
-}
-
 function subscribeHydration() {
   return () => {};
 }
@@ -96,20 +116,134 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     () => null
   );
 
-  const isAdminAuthenticated = useSyncExternalStore(
-    subscribeToStore,
-    getAuthSnapshot,
-    () => false
-  );
-
   const statements = useMemo(
     () => parseStoredStatements(rawStatements),
     [rawStatements]
   );
 
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
+
+  const [timerSync, setTimerSync] = useState<TimerSyncState>({
+    snapshot: INITIAL_TIMER_SNAPSHOT,
+    clockOffsetMs: 0,
+    nowMs: 0,
+  });
+  const [timerLoading, setTimerLoading] = useState(true);
+
   const [rulesModalOpen, setRulesModalOpen] = useState(false);
   const [rulesModalTab, setRulesModalTab] = useState<RulesModalTab>("rules");
   const [resetSignal, setResetSignal] = useState(0);
+
+  const applyTimerSnapshot = useCallback((data: SprintTimerSnapshot) => {
+    const clientNow = Date.now();
+    const offset = data.serverNowMs ? data.serverNowMs - clientNow : 0;
+    setTimerSync({
+      snapshot: data,
+      clockOffsetMs: offset,
+      nowMs: clientNow,
+    });
+    setTimerLoading(false);
+  }, []);
+
+  const fetchTimerSnapshot = useCallback(async () => {
+    try {
+      const res = await fetch("/api/timer", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = (await res.json()) as SprintTimerSnapshot;
+      applyTimerSnapshot(data);
+    } catch {
+      setTimerLoading(false);
+    }
+  }, [applyTimerSnapshot]);
+
+  // Check server admin session + fetch initial global timer state
+  useEffect(() => {
+    let active = true;
+
+    async function init() {
+      try {
+        const [sessionRes, timerRes] = await Promise.all([
+          fetch("/api/admin/session", { cache: "no-store" }),
+          fetch("/api/timer", { cache: "no-store" }),
+        ]);
+
+        if (!active) return;
+
+        if (sessionRes.ok) {
+          const sessionData = (await sessionRes.json()) as {
+            authenticated?: boolean;
+          };
+          setIsAdminAuthenticated(Boolean(sessionData.authenticated));
+        }
+        setAuthChecked(true);
+
+        if (timerRes.ok) {
+          const timerData = (await timerRes.json()) as SprintTimerSnapshot;
+          applyTimerSnapshot(timerData);
+        } else {
+          setTimerLoading(false);
+        }
+      } catch {
+        if (!active) return;
+        setAuthChecked(true);
+        setTimerLoading(false);
+      }
+    }
+
+    init();
+
+    // Poll every 5 seconds + sync on focus/visibility + BroadcastChannel
+    const pollId = window.setInterval(fetchTimerSnapshot, 5000);
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void fetchTimerSnapshot();
+      }
+    };
+    window.addEventListener("focus", fetchTimerSnapshot);
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    let channel: BroadcastChannel | null = null;
+    if (typeof BroadcastChannel !== "undefined") {
+      channel = new BroadcastChannel(TIMER_CHANNEL);
+      channel.onmessage = (event) => {
+        if (event.data && typeof event.data === "object") {
+          applyTimerSnapshot(event.data as SprintTimerSnapshot);
+        } else {
+          void fetchTimerSnapshot();
+        }
+      };
+    }
+
+    return () => {
+      active = false;
+      window.clearInterval(pollId);
+      window.removeEventListener("focus", fetchTimerSnapshot);
+      document.removeEventListener("visibilitychange", handleVisibility);
+      channel?.close();
+    };
+  }, [applyTimerSnapshot, fetchTimerSnapshot]);
+
+  // Local 500ms tick while running so countdown is smooth & exact
+  useEffect(() => {
+    if (timerSync.snapshot.status !== "running") return;
+    const tickId = window.setInterval(() => {
+      setTimerSync((prev) => ({
+        ...prev,
+        nowMs: Date.now(),
+      }));
+    }, 500);
+    return () => window.clearInterval(tickId);
+  }, [timerSync.snapshot.status]);
+
+  const secondsLeft = useMemo(() => {
+    const { snapshot, clockOffsetMs, nowMs } = timerSync;
+    if (snapshot.status === "running" && snapshot.endsAtMs !== null) {
+      const effectiveNow = (nowMs || snapshot.serverNowMs) + clockOffsetMs;
+      return Math.max(0, Math.ceil((snapshot.endsAtMs - effectiveNow) / 1000));
+    }
+    return snapshot.remainingSeconds;
+  }, [timerSync]);
 
   const persistStatements = useCallback((next: ProblemStatement[]) => {
     try {
@@ -177,29 +311,83 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     persistStatements(OFFICIAL_PROBLEM_STATEMENTS);
   }, [persistStatements]);
 
-  const loginAdmin = useCallback((email: string, password: string) => {
-    const validEmail = email.trim().toLowerCase() === "admin@tantrautsav.in";
-    const validPassword = password === "pitchcraft2026";
-    if (validEmail && validPassword) {
-      try {
-        window.localStorage.setItem(ADMIN_AUTH_KEY, "true");
-        window.dispatchEvent(new Event(STORE_EVENT));
-      } catch {
-        // Ignore storage errors
+  const loginAdmin = useCallback(async (email: string, password: string) => {
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      if (!res.ok) {
+        const data = (await res.json().catch(() => ({}))) as {
+          error?: string;
+        };
+        return {
+          ok: false,
+          error: data.error || "Invalid Timekeeper credentials.",
+        };
       }
-      return true;
+      setIsAdminAuthenticated(true);
+      return { ok: true };
+    } catch {
+      return { ok: false, error: "Network error while signing in." };
     }
-    return false;
   }, []);
 
-  const logoutAdmin = useCallback(() => {
+  const logoutAdmin = useCallback(async () => {
     try {
-      window.localStorage.removeItem(ADMIN_AUTH_KEY);
-      window.dispatchEvent(new Event(STORE_EVENT));
-    } catch {
-      // Ignore storage errors
+      await fetch("/api/admin/logout", { method: "POST" });
+    } finally {
+      setIsAdminAuthenticated(false);
     }
   }, []);
+
+  const controlTimer = useCallback(
+    async (
+      action: "start" | "pause" | "reset",
+      durationMinutes?: number
+    ): Promise<{ ok: boolean; error?: string }> => {
+      try {
+        const res = await fetch("/api/timer", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action, durationMinutes }),
+        });
+
+        if (res.status === 401) {
+          setIsAdminAuthenticated(false);
+          return {
+            ok: false,
+            error: "Session expired. Please log in again as Timekeeper.",
+          };
+        }
+
+        if (!res.ok) {
+          const data = (await res.json().catch(() => ({}))) as {
+            error?: string;
+          };
+          return {
+            ok: false,
+            error: data.error || "Unable to update sprint timer.",
+          };
+        }
+
+        const data = (await res.json()) as SprintTimerSnapshot;
+        applyTimerSnapshot(data);
+
+        if (typeof BroadcastChannel !== "undefined") {
+          const channel = new BroadcastChannel(TIMER_CHANNEL);
+          channel.postMessage(data);
+          channel.close();
+        }
+
+        return { ok: true };
+      } catch {
+        return { ok: false, error: "Network error updating timer." };
+      }
+    },
+    [applyTimerSnapshot]
+  );
 
   const openRulesModal = useCallback((tab: RulesModalTab = "rules") => {
     setRulesModalTab(tab);
@@ -225,8 +413,13 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       deleteStatement,
       resetToOfficial,
       isAdminAuthenticated,
+      authChecked,
       loginAdmin,
       logoutAdmin,
+      timerSnapshot: timerSync.snapshot,
+      secondsLeft,
+      timerLoading,
+      controlTimer,
       rulesModalOpen,
       rulesModalTab,
       openRulesModal,
@@ -244,8 +437,13 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       deleteStatement,
       resetToOfficial,
       isAdminAuthenticated,
+      authChecked,
       loginAdmin,
       logoutAdmin,
+      timerSync.snapshot,
+      secondsLeft,
+      timerLoading,
+      controlTimer,
       rulesModalOpen,
       rulesModalTab,
       openRulesModal,

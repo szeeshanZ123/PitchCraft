@@ -10,7 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { SprintRulesModal } from "@/components/SprintRulesModal";
 
 export default function AdminPage() {
-  const { isAdminAuthenticated, hydrated } = useAppStore();
+  const { isAdminAuthenticated, authChecked, hydrated } = useAppStore();
 
   return (
     <div className="relative flex min-h-screen flex-col">
@@ -18,8 +18,8 @@ export default function AdminPage() {
       <Navbar />
 
       <main className="relative z-10 flex flex-1 flex-col">
-        {!hydrated ? (
-          <div className="flex flex-1 items-center justify-center py-20 font-mono text-xs tracking-widest text-[#D4A338] uppercase">
+        {!hydrated || !authChecked ? (
+          <div className="flex flex-1 items-center justify-center py-20 font-mono text-xs tracking-widest text-[#D4A843] uppercase">
             SYNCHRONIZING TIMEKEEPER&apos;S LOG...
           </div>
         ) : isAdminAuthenticated ? (
