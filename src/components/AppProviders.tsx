@@ -16,6 +16,73 @@ import { ProblemStatement, ProblemStatus } from "@/types/problem";
 const STORAGE_KEY = "pitchcraft_problem_statements_v1";
 const STORE_EVENT = "pitchcraft-local-store-change";
 const TIMER_CHANNEL = "pitchcraft_timer_sync";
+const URL_TIMER_FALLBACK_KEY = "pitchcraft_url_timer_fallback_v1";
+
+function resolveWithUrlFallback(data: SprintTimerSnapshot): SprintTimerSnapshot {
+  if (typeof window === "undefined") return data;
+
+  // If server returned a real initialized state (from Redis or persistent Node server),
+  // clear any fallback and always trust the server.
+  if (data.updatedAtMs > 0 || data.status !== "idle") {
+    try {
+      window.sessionStorage.removeItem(URL_TIMER_FALLBACK_KEY);
+    } catch {
+      // Ignore
+    }
+    return data;
+  }
+
+  // Fallback for stateless serverless hosts without Redis when opened via Admin's Live Sync Link (?endsAt=...)
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const rawEndsAt = params.get("endsAt");
+    const rawDur = params.get("dur");
+    let endsAtMs = rawEndsAt ? Number(rawEndsAt) : NaN;
+    let durationSeconds = rawDur ? Number(rawDur) : 3600;
+
+    if (Number.isFinite(endsAtMs) && endsAtMs > 0) {
+      window.sessionStorage.setItem(
+        URL_TIMER_FALLBACK_KEY,
+        JSON.stringify({ endsAtMs, durationSeconds })
+      );
+    } else {
+      const saved = window.sessionStorage.getItem(URL_TIMER_FALLBACK_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as {
+          endsAtMs?: number;
+          durationSeconds?: number;
+        };
+        if (typeof parsed.endsAtMs === "number") endsAtMs = parsed.endsAtMs;
+        if (typeof parsed.durationSeconds === "number") {
+          durationSeconds = parsed.durationSeconds;
+        }
+      }
+    }
+
+    if (Number.isFinite(endsAtMs) && endsAtMs > 0) {
+      const nowRef = data.serverNowMs || Date.now();
+      const remainingSeconds = Math.max(
+        0,
+        Math.ceil((endsAtMs - nowRef) / 1000)
+      );
+      return {
+        ...data,
+        status: "running",
+        durationSeconds:
+          Number.isFinite(durationSeconds) && durationSeconds > 0
+            ? durationSeconds
+            : 3600,
+        remainingSeconds,
+        endsAtMs,
+        isCompleted: remainingSeconds === 0,
+      };
+    }
+  } catch {
+    // Ignore URL/storage errors
+  }
+
+  return data;
+}
 
 export type RulesModalTab = "rules" | "slides";
 
@@ -137,20 +204,34 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const [rulesModalTab, setRulesModalTab] = useState<RulesModalTab>("rules");
   const [resetSignal, setResetSignal] = useState(0);
 
-  const applyTimerSnapshot = useCallback((data: SprintTimerSnapshot) => {
+  const applyTimerSnapshot = useCallback((rawData: SprintTimerSnapshot) => {
+    const data = resolveWithUrlFallback(rawData);
     const clientNow = Date.now();
     const offset = data.serverNowMs ? data.serverNowMs - clientNow : 0;
-    setTimerSync({
-      snapshot: data,
-      clockOffsetMs: offset,
-      nowMs: clientNow,
+    setTimerSync((prev) => {
+      // Prevent a cold serverless instance returning uninitialized defaults (updatedAtMs === 0)
+      // from overwriting an already-running/paused synced timer.
+      if (
+        prev.snapshot.updatedAtMs > 0 &&
+        data.updatedAtMs < prev.snapshot.updatedAtMs
+      ) {
+        return prev;
+      }
+      return {
+        snapshot: data,
+        clockOffsetMs: offset,
+        nowMs: clientNow,
+      };
     });
     setTimerLoading(false);
   }, []);
 
   const fetchTimerSnapshot = useCallback(async () => {
     try {
-      const res = await fetch("/api/timer", { cache: "no-store" });
+      const res = await fetch(`/api/timer?ts=${Date.now()}`, {
+        cache: "no-store",
+        headers: { "Pragma": "no-cache" },
+      });
       if (!res.ok) return;
       const data = (await res.json()) as SprintTimerSnapshot;
       applyTimerSnapshot(data);
@@ -166,8 +247,11 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     async function init() {
       try {
         const [sessionRes, timerRes] = await Promise.all([
-          fetch("/api/admin/session", { cache: "no-store" }),
-          fetch("/api/timer", { cache: "no-store" }),
+          fetch(`/api/admin/session?ts=${Date.now()}`, { cache: "no-store" }),
+          fetch(`/api/timer?ts=${Date.now()}`, {
+            cache: "no-store",
+            headers: { "Pragma": "no-cache" },
+          }),
         ]);
 
         if (!active) return;

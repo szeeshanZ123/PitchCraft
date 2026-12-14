@@ -4,7 +4,9 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
+  Check,
   Clock,
+  Copy,
   Eye,
   EyeOff,
   LogOut,
@@ -56,6 +58,7 @@ export function AdminDashboard() {
     useState<ProblemStatement | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [timerBusy, setTimerBusy] = useState(false);
+  const [copiedSyncLink, setCopiedSyncLink] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -92,6 +95,19 @@ export function AdminDashboard() {
       showToast("Global Sprint Timer paused across all devices.");
     } else {
       showToast("Global Sprint Timer reset to 01 : 00 : 00.");
+    }
+  };
+
+  const handleCopySyncLink = async () => {
+    if (!timerSnapshot.endsAtMs) return;
+    const url = `${window.location.origin}/?endsAt=${timerSnapshot.endsAtMs}&dur=${timerSnapshot.durationSeconds || 3600}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedSyncLink(true);
+      showToast("Copied Live Synced Link! Anyone opening this link sees the exact remaining time.");
+      setTimeout(() => setCopiedSyncLink(false), 2400);
+    } catch {
+      showToast(`Share this link: ${url}`);
     }
   };
 
@@ -334,6 +350,26 @@ export function AdminDashboard() {
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset (60:00)</span>
               </button>
+
+              {isTimerRunning && timerSnapshot.endsAtMs && (
+                <button
+                  type="button"
+                  onClick={() => void handleCopySyncLink()}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#38BDF8]/45 bg-[#0D1628] px-3.5 py-2.5 font-mono text-xs font-semibold tracking-wider text-[#7DD3FC] uppercase transition-colors hover:border-[#38BDF8] hover:bg-[#38BDF8]/15"
+                >
+                  {copiedSyncLink ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      <span>Copied Link!</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>Copy Synced Link</span>
+                    </>
+                  )}
+                </button>
+              )}
             </div>
           </div>
         </div>
