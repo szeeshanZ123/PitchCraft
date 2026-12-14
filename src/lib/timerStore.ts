@@ -136,7 +136,11 @@ export async function readTimerState(): Promise<SprintTimerState> {
       if (res.ok) {
         const json = (await res.json()) as { result?: string | null };
         if (json.result) {
-          const parsed = sanitizeState(JSON.parse(json.result));
+          let decoded: unknown = JSON.parse(json.result);
+          if (typeof decoded === "string") {
+            decoded = JSON.parse(decoded);
+          }
+          const parsed = sanitizeState(decoded);
           globalThis.__pitchcraftTimerState = parsed;
           return parsed;
         }
@@ -153,13 +157,13 @@ export async function writeTimerState(next: SprintTimerState): Promise<void> {
   const redis = getRedisConfig();
   if (redis) {
     try {
-      await fetch(`${redis.url}/set/${encodeURIComponent(REDIS_KEY)}`, {
+      await fetch(redis.url, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${redis.token}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(JSON.stringify(next)),
+        body: JSON.stringify(["SET", REDIS_KEY, JSON.stringify(next)]),
         cache: "no-store",
       });
     } catch {
