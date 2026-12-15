@@ -24,7 +24,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "PITCH CRAFT • Tantra Utsav | 1-Hour Technical Idea-Pitching Sprint",
   description:
-    "15 challenges. 1 hour on the clock. Explore the official Pitch Craft Problem Timeline, Sprint Rules, 10-Slide Deck Structure, and Timekeeper's Log.",
+    "10 challenges. 1 hour on the clock. Explore the official Pitch Craft Problem Timeline, Sprint Rules, 10-Slide Deck Structure, and Timekeeper's Log.",
 };
 
 export default function RootLayout({

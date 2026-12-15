@@ -28,6 +28,20 @@ function ProblemTimelineContent() {
     [statements]
   );
 
+  const domainCounts = useMemo(() => {
+    const counts: Record<DomainCategory, number> = {
+      "AI / ML": 0,
+      "DATA SCIENCE": 0,
+      CYBERSECURITY: 0,
+      "WEB & APP DEV": 0,
+      "OPEN INNOVATION": 0,
+    };
+    for (const ps of activeStatements) {
+      counts[ps.domain] = (counts[ps.domain] ?? 0) + 1;
+    }
+    return counts;
+  }, [activeStatements]);
+
   const filteredStatements = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
     return activeStatements.filter((ps) => {
@@ -60,7 +74,7 @@ function ProblemTimelineContent() {
             THE PROBLEM TIMELINE
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm italic text-[#CBD5E1] sm:text-base">
-            &ldquo;15 challenges. 60 minutes on the clock. Lock your era, craft
+            &ldquo;10 challenges. 60 minutes on the clock. Lock your era, craft
             your deck, and pitch.&rdquo;
           </p>
         </section>
@@ -102,7 +116,7 @@ function ProblemTimelineContent() {
                         : "border-[#D4A843]/28 bg-[#07090E]/85 text-[#94A3B8] hover:border-[#38BDF8]/60 hover:text-[#7DD3FC]"
                     }`}
                   >
-                    {domain}
+                    {domain} ({domainCounts[domain]})
                   </button>
                 );
               })}

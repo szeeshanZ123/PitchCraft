@@ -62,58 +62,6 @@ export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
     isOfficial: true,
   },
   {
-    id: "PC-AI-03",
-    domain: "AI / ML",
-    title: "Adaptive Skill-Gap & Personalized Study Path Generator",
-    leadQuote:
-      '"Generic playlists treat every learner like a blank slate while placement deadlines tick down. Architect a diagnostic engine that pinpoints exact skill gaps and builds an adaptive roadmap to industry readiness."',
-    summary:
-      "Students preparing for technical roles and placements waste hours on generic tutorials instead of following targeted learning paths aligned with their current skill gaps and evolving industry demands. Build an AI-powered diagnostic and adaptive learning roadmap tailored to individual career goals.",
-    challengeBrief:
-      "Engineering and undergraduate students often follow one-size-fits-all 100-hour video courses or random problem sheets, spending weeks reviewing concepts they already understand while leaving critical role-specific gaps unaddressed. Meanwhile, job descriptions evolve faster than static college syllabi. Conceptualize an AI-powered skill-gap diagnostic and adaptive study path generator that benchmarks a learner's existing knowledge against target roles, dynamically sequences focused micro-modules, and recalibrates based on quiz and project performance.",
-    realWorldContext:
-      "Placement aspirants juggle semester exams, internships, and technical interviews with limited hours. Without personalized feedback linking resume skills, mock assessment performance, and live recruiter expectations, students burn out on unstructured preparation.",
-    beneficiaries:
-      "College students, placement aspirants, academic mentors.",
-    expectedSolution:
-      "Your pitch deck should present a clear diagnostic-to-roadmap system design: how initial competency is assessed without tedious 2-hour tests, how AI maps role requirements to a knowledge graph, how the plan adapts week-by-week, and how mentors track cohort progress.",
-    focusAreas: [
-      "Fast baseline skill diagnostic combining resume/GitHub parsing with short adaptive concept probes.",
-      "Role-aligned competency graph mapping live job market requirements across SWE, Data, Cloud, and Security tracks.",
-      "Dynamic weekly study-path scheduler that balances college workload, spaced repetition, and hands-on mini-projects.",
-      "Mastery feedback loop adjusting difficulty and recommending targeted remediation when learners plateau.",
-      "Mentor and placement-cell analytics view highlighting cohort-wide bottlenecks without exposing private student struggles.",
-    ],
-    status: "Active",
-    isOfficial: true,
-  },
-  {
-    id: "PC-AI-04",
-    domain: "AI / ML",
-    title: "Automated Road Hazard, Pothole & Waterlogging Mapper",
-    leadQuote:
-      '"Commuters discover flooded underpasses and unmarked craters only when traffic grinds to a halt. Design an intelligent hazard-mapping pipeline that turns everyday road journeys into real-time civic alerts."',
-    summary:
-      "Daily commuters and civic authorities lack real-time visibility into sudden waterlogging, severe potholes, broken streetlights, and unmarked road hazards until traffic snarls or accidents occur. Design an AI-assisted detection and crowdsourced verification system that alerts commuters and prioritizes repairs.",
-    challengeBrief:
-      "Monsoon waterlogging, overnight road excavations, deep potholes, and malfunctioning streetlights turn routine urban commutes into hazardous bottlenecks. Civic grievance portals rely on manual form submissions with poor geolocation accuracy, while map apps rarely warn two-wheeler riders or ambulances about micro-level surface hazards. Design an AI-assisted detection and crowdsourced verification system that ingests dashcam/smartphone sensor signals or citizen photos, deduplicates incidents, warns nearby commuters, and generates severity-ranked repair queues for municipal teams.",
-    realWorldContext:
-      "Two-wheeler commuters and delivery riders suffer severe injuries from submerged potholes and unlit construction barriers, while municipal engineers struggle to triage thousands of duplicate complaints across sprawling wards.",
-    beneficiaries:
-      "Daily urban commuters, delivery riders, municipal maintenance teams.",
-    expectedSolution:
-      "Focus your 10-slide presentation on the detection + verification loop: computer-vision/accelerometer signal capture, false-positive filtering, live commuter hazard routing alerts, and a practical municipal triage workflow with proof-of-repair closure.",
-    focusAreas: [
-      "Multi-signal hazard capture using lightweight vision models on citizen photos/dashcams plus smartphone IMU bump detection.",
-      "Geo-spatial clustering and crowdsourced consensus scoring to merge duplicate reports and filter false alarms.",
-      "Real-time commuter warning layer flagging waterlogging depth, unlit zones, and detour advisories ahead.",
-      "Severity-weighted municipal dispatch dashboard prioritizing hospitals, school zones, and high-traffic arterials.",
-      "Before-and-after verification workflow requiring timestamped geo-tagged proof before marking hazards resolved.",
-    ],
-    status: "Active",
-    isOfficial: true,
-  },
-  {
     id: "PC-DS-01",
     domain: "DATA SCIENCE",
     title: "Street-Level Air Quality & Urban Heat Island Decision Dashboard",
@@ -161,32 +109,6 @@ export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
       "Ward bed-turnover prediction tracking pending lab clearances, discharge summaries, and sanitization turnaround SLAs.",
       "Triage-aware queue balancing ensuring urgent walk-ins and senior citizens are prioritized without starving routine queues.",
       "Low-friction hospital integration designed around existing registration desks, SMS token updates, and ward displays.",
-    ],
-    status: "Active",
-    isOfficial: true,
-  },
-  {
-    id: "PC-DS-03",
-    domain: "DATA SCIENCE",
-    title: "College Placement & Hiring Trend Intelligence System",
-    leadQuote:
-      '"Training workshops miss the mark when hiring patterns sit buried inside disconnected spreadsheets and offer letters. Build an intelligence system that turns past placement records into sharper readiness strategies."',
-    summary:
-      "Placement cells and students struggle to align training workshops with real hiring demand because shifting job roles, required skill combinations, and recruiter conversion patterns remain buried across scattered records. Design an analytics platform that uncovers hiring trends, predicts candidate readiness, and guides targeted skill preparation.",
-    challengeBrief:
-      "Each academic year, college placement cells collect rich historical data across job descriptions, aptitude shortlists, technical interview feedback, and final offers—yet it remains fragmented across spreadsheets and email threads. Consequently, training departments repeat outdated prep modules while students guess which skill combinations actually drive recruiter conversion across tiers. Propose a Placement & Hiring Trend Intelligence System that cleans and unifies multi-year recruitment records, extracts emerging skill-bundle demand, forecasts student interview readiness, and guides department-level curriculum and workshop planning.",
-    realWorldContext:
-      "Departments often discover too late that recruiters shifted focus from rote syntax tests toward system design, cloud tooling, or domain analytics—causing avoidable drop-offs during peak campus hiring months.",
-    beneficiaries:
-      "College placement cells, department coordinators, graduating students.",
-    expectedSolution:
-      "Detail the analytical pipeline from messy placement spreadsheets and JD text to structured insights: NLP skill-cluster extraction, funnel conversion bottleneck analysis (OA -> Technical -> HR), explainable readiness scoring, and privacy-safe dashboards.",
-    focusAreas: [
-      "Automated JD & placement record ingestion normalizing company tiers, role families, CTC bands, and skill tags.",
-      "Recruiter funnel drop-off analytics pinpointing whether cohorts fail at aptitude, DSA, core CS, or communication rounds.",
-      "Year-over-year hiring trend radar detecting rising skill combinations and shifting domain demand early.",
-      "Explainable student readiness index highlighting top 3 actionable gaps rather than opaque pass/fail labels.",
-      "Department workshop planner recommending high-ROI bootcamps and mock-drive timing based on recruiter calendars.",
     ],
     status: "Active",
     isOfficial: true,
@@ -244,32 +166,6 @@ export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
     isOfficial: true,
   },
   {
-    id: "PC-CS-03",
-    domain: "CYBERSECURITY",
-    title: "Personal Data Breach & Account Lockdown Assistant",
-    leadQuote:
-      '"Learning your email was leaked in a breach is useless if you have no idea what to lock down first. Build an actionable response assistant that maps password-reuse blast radius and guides rapid account recovery."',
-    summary:
-      "When email IDs, phone numbers, or passwords leak in third-party data breaches, everyday users do not know which linked accounts are exposed or what recovery steps to prioritize first. Build an actionable breach-response assistant that maps password-reuse risks and guides users step-by-step through rapid account lockdown.",
-    challengeBrief:
-      "Most breach-notification tools stop at a scary red banner saying your email appeared in N breaches—leaving everyday users paralyzed about what was actually exposed, which other accounts share that compromised password, and in what order to secure them. Attackers exploit that confusion within hours via credential stuffing against banking, cloud storage, and social accounts. Conceptualize an actionable Personal Data Breach & Account Lockdown Assistant that translates breach telemetry into a prioritized blast-radius map and walks users step-by-step through rapid containment.",
-    realWorldContext:
-      "Students and small business owners frequently reuse variations of the same password across college portals, shopping sites, email, and payment apps, turning one minor forum leak into a full digital identity takeover.",
-    beneficiaries:
-      "General internet users, students, small business owners.",
-    expectedSolution:
-      "Your 10-slide presentation should demonstrate a clear triage engine: correlating exposed data types (email vs. plaintext password vs. phone), ranking critical accounts first (primary email -> banking -> work/cloud), and guiding users through password rotation, session kill, and MFA hardening.",
-    focusAreas: [
-      "Breach severity triage distinguishing benign marketing leaks from credential, financial, or phone-number exposures.",
-      "Blast-radius mapper identifying high-value accounts linked to the leaked email or suspected password reuse.",
-      "Prioritized 'First 15 Minutes' lockdown checklist ordering primary email recovery, active session revocation, and MFA setup.",
-      "Direct deep-links and step-by-step visual instructions for major email, social, and banking security settings.",
-      "Zero-knowledge credential hygiene checks ensuring users never upload raw passwords to verify exposure.",
-    ],
-    status: "Active",
-    isOfficial: true,
-  },
-  {
     id: "PC-WD-01",
     domain: "WEB & APP DEV",
     title: "Transparent Event Budget, Receipt & Split-Expense Manager for Student Committees",
@@ -298,32 +194,6 @@ export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
   {
     id: "PC-WD-02",
     domain: "WEB & APP DEV",
-    title: "Collaborative Study-Group, Note-Sharing & Exam Sprint Planner",
-    leadQuote:
-      '"Half of exam night disappears hunting through five WhatsApp groups for one legible unit-3 PDF. Build an organized collaborative hub that unites trusted notes, syllabus tracking, and focused group sprints."',
-    summary:
-      "Students preparing for university exams waste valuable time searching across fragmented chats and drives for reliable notes, past-paper solutions, and accountable study partners. Build an organized platform combining peer-upvoted study repositories, syllabus progress tracking, and focused group study sprint rooms.",
-    challengeBrief:
-      "Before semester or competitive exams, study materials scatter across chaotic chat threads, expired Drive links, and unmarked PDFs of questionable accuracy. Simultaneously, students studying alone lose momentum without structured milestones or peer accountability. Conceptualize a web/app platform tailored for academic cohorts that organizes subject-wise notes with peer quality voting and syllabus tagging, maps individual chapter mastery against exam dates, and hosts synchronized Pomodoro/sprint study rooms with collaborative doubt threads.",
-    realWorldContext:
-      "First-year and final-year students alike spend hours verifying which syllabus topics were actually covered in class and hunting for solved previous-year question papers across senior batches.",
-    beneficiaries:
-      "College and university students preparing for semester or competitive exams.",
-    expectedSolution:
-      "In your 10-slide deck, showcase the platform's information architecture, moderation/verification mechanics for uploaded notes, adaptive exam-countdown sprint planner, and low-distraction virtual study room experience.",
-    focusAreas: [
-      "Subject-and-module taxonomy indexing handwritten notes, PYQ solutions, and formula sheets with peer upvotes & errata flags.",
-      "Interactive syllabus tracker breaking subjects into weighted topics linked to exam countdown milestones.",
-      "Synchronized group study sprint rooms (shared Pomodoro timer, quiet goal check-ins, and topic-pinned Q&A).",
-      "Smart duplicate & quality moderation using contributor reputation and verified topper/TA badges.",
-      "Offline-friendly saved study packs allowing distraction-free revision during commutes or hostel Wi-Fi drops.",
-    ],
-    status: "Active",
-    isOfficial: true,
-  },
-  {
-    id: "PC-WD-03",
-    domain: "WEB & APP DEV",
     title: "Offline-First Monsoon, Flood & Emergency SOS Companion App",
     leadQuote:
       '"When floodwaters rise and cell towers go dark, cloud-dependent emergency apps fail right when lives depend on them. Design an offline-first SOS companion powered by cached ward maps and local peer-to-peer relays."',
@@ -348,7 +218,7 @@ export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
     isOfficial: true,
   },
   {
-    id: "PC-WD-04",
+    id: "PC-WD-03",
     domain: "WEB & APP DEV",
     title: "Elderly Medication Adherence & Family Caregiver Alert App",
     leadQuote:

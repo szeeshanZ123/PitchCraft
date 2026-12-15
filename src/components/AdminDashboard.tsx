@@ -149,7 +149,7 @@ export function AdminDashboard() {
   const handleReset = () => {
     resetToOfficial();
     setConfirmReset(false);
-    showToast("Restored all 15 official Pitch Craft problem statements.");
+    showToast("Restored all 10 official Pitch Craft problem statements.");
   };
 
   return (
@@ -187,7 +187,7 @@ export function AdminDashboard() {
             {confirmReset ? (
               <div className="flex items-center gap-2 rounded-md border border-[#EF4444]/55 bg-[#1B0F14] px-3 py-1.5">
                 <span className="font-mono text-[11px] text-[#FCA5A5]">
-                  Restore 15 official?
+                  Restore 10 official?
                 </span>
                 <button
                   type="button"
@@ -211,7 +211,7 @@ export function AdminDashboard() {
                 className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[#D4A843]/40 bg-[#07090E] px-3 py-2 font-mono text-xs font-semibold text-[#CBD5E1] transition-colors hover:border-[#D4A843] hover:text-[#D4A843]"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
-                <span>Reset to Official 15 PS</span>
+                <span>Reset to Official 10 PS</span>
               </button>
             )}
 

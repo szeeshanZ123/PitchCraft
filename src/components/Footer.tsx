@@ -42,7 +42,7 @@ export function Footer() {
               </div>
             </div>
             <p className="text-xs leading-relaxed text-[#94A3B8]">
-              15 rapid-fire technical problem statements across AI / ML, Data
+              10 rapid-fire technical problem statements across AI / ML, Data
               Science, Cybersecurity, Web &amp; App Dev, and Open Innovation.
               Research fast, architect boldly, and pitch in 5 minutes.
             </p>
@@ -73,7 +73,7 @@ export function Footer() {
                   className="inline-flex cursor-pointer items-center gap-2 text-left transition-colors hover:text-[#D4A843]"
                 >
                   <Clock className="h-3.5 w-3.5 text-[#38BDF8]" />
-                  <span>The Problem Timeline (All 15 PS)</span>
+                  <span>The Problem Timeline (All 10 PS)</span>
                 </button>
               </li>
               <li>

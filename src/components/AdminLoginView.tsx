@@ -58,7 +58,7 @@ export function AdminLoginView() {
             TIMEKEEPER&apos;S LOG LOGIN
           </h1>
           <p className="mt-1.5 text-xs text-[#94A3B8] sm:text-sm">
-            Organizer portal to control the live sprint clock &amp; 15 Problem
+            Organizer portal to control the live sprint clock &amp; 10 Problem
             Statements
           </p>
         </div>
