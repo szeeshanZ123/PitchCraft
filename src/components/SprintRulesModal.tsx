@@ -5,14 +5,20 @@ import {
   Award,
   CheckCircle2,
   Clock,
+  EyeOff,
   Layers,
+  PlusCircle,
   ScrollText,
   ShieldAlert,
   X,
   Zap,
 } from "lucide-react";
 import { useAppStore } from "@/components/AppProviders";
-import { JUDGING_RUBRIC, TEN_SLIDE_STRUCTURE } from "@/data/problemStatements";
+import {
+  JUDGING_RUBRIC,
+  PPT_CALLOUT_NOTES,
+  PPT_SLIDE_STRUCTURE,
+} from "@/data/problemStatements";
 
 export function SprintRulesModal() {
   const { rulesModalOpen, rulesModalTab, openRulesModal, closeRulesModal } =
@@ -51,7 +57,7 @@ export function SprintRulesModal() {
             >
               {rulesModalTab === "rules"
                 ? "THE TEMPORAL PROTOCOLS • 1-HOUR SPRINT RULES"
-                : "MANDATORY 10-SLIDE DECK STRUCTURE"}
+                : "PARTICIPANT PPT STRUCTURE (8 + 1 SPARE SLIDE)"}
             </h2>
           </div>
           <button
@@ -88,7 +94,7 @@ export function SprintRulesModal() {
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>Mandatory 10-Slide Structure</span>
+            <span>PPT Structure (8 + 1)</span>
           </button>
         </div>
 
@@ -102,19 +108,23 @@ export function SprintRulesModal() {
                   <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#38BDF8]" />
                   <div>
                     <h3 className="font-serif text-xs font-bold tracking-wider text-[#F8FAFC] uppercase sm:text-sm">
-                      1-HOUR RAPID IDEA-PITCHING SPRINT
+                      TEAM SIZE &amp; 1-HOUR RAPID IDEA-PITCHING SPRINT
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
-                      Teams of{" "}
+                      Strictly teams of{" "}
                       <span className="font-semibold text-[#FDE68A]">
-                        2 to 3 members
+                        2–3 members
                       </span>{" "}
-                      only (no solo participation). You have{" "}
+                      (solo participation is not allowed). Pick from{" "}
+                      <span className="font-semibold text-[#FDE68A]">
+                        10 problem statements across 4 domains
+                      </span>{" "}
+                      (3 AI/ML, 2 Data Science, 2 Cybersecurity, 3 Web &amp; App
+                      Development). You have{" "}
                       <span className="font-semibold text-[#7DD3FC]">
                         1 hour
                       </span>{" "}
-                      for online research, solution conceptualization, and slide
-                      creation, followed by{" "}
+                      for research and slide creation,{" "}
                       <span className="font-semibold text-[#7DD3FC]">
                         15 minutes
                       </span>{" "}
@@ -138,17 +148,21 @@ export function SprintRulesModal() {
                   <Zap className="mt-0.5 h-4 w-4 shrink-0 text-[#D4A843]" />
                   <div>
                     <h3 className="font-serif text-xs font-bold tracking-wider text-[#F8FAFC] uppercase sm:text-sm">
-                      CLAUSE I • PRESENTATION-ONLY SCOPE
+                      CLAUSE I • 8 + 1 SLIDE DECK &amp; BLIND JUDGING
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-[#CBD5E1] sm:text-sm">
-                      Pitch Craft evaluates problem understanding, innovation,
-                      and technical feasibility—not live coded prototypes. Build
-                      a{" "}
+                      Build{" "}
                       <span className="font-semibold text-[#FDE68A]">
-                        9–10 slide deck
+                        8 core slides + 1 optional spare slide (max 9 slides
+                        total)
                       </span>{" "}
                       using PowerPoint, Canva, Google Slides, or any non-AI
-                      design tool.
+                      design tool.{" "}
+                      <span className="font-semibold text-[#FCA5A5]">
+                        Blind Judging Rule:
+                      </span>{" "}
+                      Do NOT mention participant names or college name anywhere
+                      in your deck — use Team Name &amp; PS ID only.
                     </p>
                   </div>
                 </div>
@@ -205,20 +219,16 @@ export function SprintRulesModal() {
           ) : (
             <div className="space-y-2.5">
               <div className="rounded-lg border border-[#38BDF8]/30 bg-[#0D1628] px-3.5 py-2.5 text-xs text-[#7DD3FC]">
-                All presentations must follow this 10-slide flow.{" "}
+                8 core slides + 1 optional spare slide (max 9 slides total).{" "}
                 <span className="font-semibold text-[#F8FAFC]">
-                  Slides 1, 2, and 10 are strictly mandatory.
+                  Slides 01 &amp; 08 are strictly mandatory.
                 </span>
               </div>
-              {TEN_SLIDE_STRUCTURE.map((slide) => {
-                const isMandatory =
-                  slide.badge === "MANDATORY STRUCTURE" ||
-                  slide.badge === "MANDATORY SLIDE";
+              {PPT_SLIDE_STRUCTURE.map((slide) => {
+                const isMandatory = slide.badge === "MANDATORY";
                 const badgeStyle = isMandatory
                   ? "bg-[#991B1B]/30 text-[#FCA5A5] border-[#EF4444]/45"
-                  : slide.badge === "OPTIONAL SLIDE"
-                    ? "bg-[#D4A843]/10 text-[#FDE68A] border-[#D4A843]/35"
-                    : "bg-[#38BDF8]/10 text-[#7DD3FC] border-[#38BDF8]/35";
+                  : "bg-[#38BDF8]/10 text-[#7DD3FC] border-[#38BDF8]/35";
                 return (
                   <div
                     key={slide.slideNumber}
@@ -239,21 +249,29 @@ export function SprintRulesModal() {
                           {slide.badge}
                         </span>
                       </div>
-                      <ul className="mt-1.5 space-y-1">
-                        {slide.bullets.map((bullet, idx) => (
-                          <li
-                            key={idx}
-                            className="flex items-start gap-1.5 text-xs text-[#94A3B8]"
-                          >
-                            <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#D4A843]" />
-                            <span>{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
+                      <p className="mt-1 text-xs leading-relaxed text-[#94A3B8]">
+                        {slide.description}
+                      </p>
                     </div>
                   </div>
                 );
               })}
+
+              <div className="rounded-lg border border-[#38BDF8]/35 bg-[#0D1628] p-3 text-xs text-[#CBD5E1]">
+                <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#7DD3FC] uppercase">
+                  <PlusCircle className="h-3.5 w-3.5" />
+                  {PPT_CALLOUT_NOTES.spareSlideTitle}:
+                </span>{" "}
+                {PPT_CALLOUT_NOTES.spareSlideText}
+              </div>
+
+              <div className="rounded-lg border border-[#EF4444]/40 bg-[#1B0F14] p-3 text-xs text-[#FECACA]">
+                <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#FCA5A5] uppercase">
+                  <EyeOff className="h-3.5 w-3.5" />
+                  {PPT_CALLOUT_NOTES.blindJudgingTitle}:
+                </span>{" "}
+                {PPT_CALLOUT_NOTES.blindJudgingText}
+              </div>
             </div>
           )}
         </div>

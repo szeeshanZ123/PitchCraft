@@ -254,8 +254,10 @@ export function ProblemDetailModal({
                 designs, or slides (internet research is allowed).
               </li>
               <li>
-                Presentation must follow the mandatory 10-slide structure
-                (Slides 1, 2, and 10 are mandatory).
+                Presentation must follow the 8-slide (+1 optional spare slide,
+                max 9 slides total) blind-judging format (Slides 01 &amp; 08 are
+                mandatory; use Team Name &amp; PS ID only—no participant or
+                college names).
               </li>
             </ul>
           </section>

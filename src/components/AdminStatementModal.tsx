@@ -51,7 +51,7 @@ function AdminStatementForm({
   );
   const [expectedSolution, setExpectedSolution] = useState(
     initialStatement?.expectedSolution ??
-      "Present a conceptual 9–10 slide deck covering system architecture, user workflow, technical feasibility, and real-world impact—no working code required."
+      "Present a conceptual 8-slide (+1 optional spare, max 9 slides) blind-judged deck covering system architecture, user workflow, technical feasibility, and real-world impact—no working code required."
   );
   const [focusAreas, setFocusAreas] = useState<
     [string, string, string, string, string]

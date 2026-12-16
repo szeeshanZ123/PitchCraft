@@ -49,7 +49,7 @@ export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
     beneficiaries:
       "Everyday smartphone users, senior citizens, online community groups.",
     expectedSolution:
-      "Deliver a 10-slide conceptual pitch outlining the end-to-end verification workflow—from one-tap forward-to-check or share-sheet invocation to multimodal claim extraction, reverse-media matching, and neutral verdict cards. Clearly explain how your design respects user privacy and avoids false censorship.",
+      "Deliver an 8-slide (+1 optional spare) conceptual pitch outlining the end-to-end verification workflow—from one-tap forward-to-check or share-sheet invocation to multimodal claim extraction, reverse-media matching, and neutral verdict cards. Clearly explain how your design respects user privacy and avoids false censorship.",
     focusAreas: [
       "Frictionless trigger flow (share-sheet bot or on-device pre-forward check) requiring zero technical expertise.",
       "Multimodal analysis pipeline combining OCR claim extraction, reverse image/video frame search, and deepfake artifact cues.",
@@ -127,7 +127,7 @@ export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
     beneficiaries:
       "Hospital administrators, doctors, nursing staff, OPD patients.",
     expectedSolution:
-      "In your 10-slide deck, articulate the predictive modeling approach (time-series inflow forecasting, consultation duration distributions, discharge readiness signals), queue-slotting logic that balances walk-ins vs. follow-ups, and an intuitive nursing/patient visibility interface.",
+      "In your 8-slide (+1 optional spare) deck, articulate the predictive modeling approach (time-series inflow forecasting, consultation duration distributions, discharge readiness signals), queue-slotting logic that balances walk-ins vs. follow-ups, and an intuitive nursing/patient visibility interface.",
     focusAreas: [
       "Department-wise OPD arrival forecasting incorporating day-of-week, weather, local festival, and seasonal disease trends.",
       "Dynamic consultation-duration modeling to display realistic wait-time windows and stagger follow-up token slots.",
@@ -281,122 +281,84 @@ export const JUDGING_RUBRIC = [
 export interface SlideSpec {
   slideNumber: number;
   title: string;
-  badge: "MANDATORY STRUCTURE" | "CORE CONTENT" | "OPTIONAL SLIDE" | "MANDATORY SLIDE";
-  requirement: "Mandatory" | "Recommended" | "Optional";
-  details: string;
-  bullets: string[];
+  badge: "MANDATORY" | "CORE SLIDE";
+  requirement: "Mandatory" | "Core";
+  description: string;
 }
 
-export const TEN_SLIDE_STRUCTURE: SlideSpec[] = [
+export const PPT_CALLOUT_NOTES = {
+  spareSlideTitle: "+1 Optional Spare Slide",
+  spareSlideText:
+    "Need extra room for visuals, architecture, or wireframes? Teams may add 1 optional spare slide (maximum 9 slides total) before the final Thank You slide.",
+  blindJudgingTitle: "Blind Judging Rule",
+  blindJudgingText:
+    "Do NOT mention participant names or college name anywhere in your presentation — use Team Name & PS ID only.",
+};
+
+export const PPT_SLIDE_STRUCTURE: SlideSpec[] = [
   {
     slideNumber: 1,
-    title: "Idea Identification",
-    badge: "MANDATORY STRUCTURE",
+    title: "Title & Problem ID",
+    badge: "MANDATORY",
     requirement: "Mandatory",
-    details:
-      "Problem Statement ID, Idea Name, Selected Domain, and Reason for choosing.",
-    bullets: [
-      "Problem Statement ID (e.g., PC-AI-01)",
-      "Idea Name & Selected Domain",
-      "Reason for choosing the problem",
-    ],
+    description:
+      "Display Team Name, Problem Statement ID (e.g., PC-AI-01), and Solution Title ONLY. Do not include participant names or college name.",
   },
   {
     slideNumber: 2,
-    title: "Team Introduction",
-    badge: "MANDATORY STRUCTURE",
-    requirement: "Mandatory",
-    details: "Team Name, Team Members (2–3 members), and individual Roles.",
-    bullets: [
-      "Team Name (2–3 members only)",
-      "Team Members & Assigned Roles",
-    ],
+    title: "Problem & Pain Point",
+    badge: "CORE SLIDE",
+    requirement: "Core",
+    description:
+      "Define who faces the problem, its real-world impact, and gaps in existing solutions.",
   },
   {
     slideNumber: 3,
-    title: "Introduction & Problem Understanding",
-    badge: "CORE CONTENT",
-    requirement: "Recommended",
-    details: "Background, affected users, and why solving this problem matters.",
-    bullets: [
-      "Problem background & context",
-      "Affected users & real-world importance",
-    ],
+    title: "Proposed Solution",
+    badge: "CORE SLIDE",
+    requirement: "Core",
+    description:
+      "Present your core innovation, value proposition, and how it solves the problem.",
   },
   {
     slideNumber: 4,
-    title: "Proposed Solution",
-    badge: "CORE CONTENT",
-    requirement: "Recommended",
-    details: "Idea overview, solution approach, and key product features.",
-    bullets: [
-      "Proposed idea & solution approach",
-      "Key features & user workflow",
-    ],
+    title: "System Architecture",
+    badge: "CORE SLIDE",
+    requirement: "Core",
+    description:
+      "Show the end-to-end workflow diagram, tech stack, or data/ML pipeline.",
   },
   {
     slideNumber: 5,
-    title: "Technology & Implementation",
-    badge: "CORE CONTENT",
-    requirement: "Recommended",
-    details: "Technologies, tools, technical approach, and end-to-end workflow.",
-    bullets: [
-      "Technologies, tools & frameworks",
-      "Technical approach & system architecture",
-    ],
+    title: "Key Features & Impact",
+    badge: "CORE SLIDE",
+    requirement: "Core",
+    description:
+      "Highlight standout features, user benefits, and measurable real-world impact.",
   },
   {
     slideNumber: 6,
-    title: "Innovation & Uniqueness",
-    badge: "CORE CONTENT",
-    requirement: "Recommended",
-    details: "Unique features, creativity, and differentiation from alternatives.",
-    bullets: [
-      "Unique features & creativity",
-      "Differentiation from existing solutions",
-    ],
+    title: "Prototype / Wireframes",
+    badge: "CORE SLIDE",
+    requirement: "Core",
+    description:
+      "Showcase UI screens, dashboard mockups, or a visual walkthrough of your solution.",
   },
   {
     slideNumber: 7,
-    title: "Feasibility & Impact",
-    badge: "CORE CONTENT",
-    requirement: "Recommended",
-    details: "Practicality, required resources, expected benefits, and beneficiaries.",
-    bullets: [
-      "Practicality & required resources",
-      "Expected benefits & target beneficiaries",
-    ],
+    title: "Feasibility & Roadmap",
+    badge: "CORE SLIDE",
+    requirement: "Core",
+    description:
+      "Cover implementation practicality, potential challenges, scalability, and future scope.",
   },
   {
     slideNumber: 8,
-    title: "Future Scope & Conclusion",
-    badge: "CORE CONTENT",
-    requirement: "Recommended",
-    details: "Future improvements, scalability roadmap, and concise summary.",
-    bullets: [
-      "Future improvements & scalability",
-      "Concise closing summary",
-    ],
-  },
-  {
-    slideNumber: 9,
-    title: "Additional Content",
-    badge: "OPTIONAL SLIDE",
-    requirement: "Optional",
-    details: "Prototype mockups, architecture diagrams, wireframes, or research data.",
-    bullets: [
-      "UI mockups, architecture diagrams, research, or supporting visuals",
-    ],
-  },
-  {
-    slideNumber: 10,
     title: "Thank You",
-    badge: "MANDATORY SLIDE",
+    badge: "MANDATORY",
     requirement: "Mandatory",
-    details: "Closing Thank You message and readiness for Judges' Q&A.",
-    bullets: [
-      "Thank You message & opening for Judges' Q&A",
-    ],
+    description:
+      "Closing slide displaying Team Name & PS ID only (ready for Judges' Q&A).",
   },
 ];
 

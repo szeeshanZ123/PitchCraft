@@ -93,7 +93,7 @@ export function Footer() {
                   className="inline-flex cursor-pointer items-center gap-2 text-left transition-colors hover:text-[#7DD3FC]"
                 >
                   <FileText className="h-3.5 w-3.5 text-[#38BDF8]" />
-                  <span>10-Slide Deck Structure</span>
+                  <span>PPT Structure (8 + 1 Spare Slide)</span>
                 </button>
               </li>
             </ul>
