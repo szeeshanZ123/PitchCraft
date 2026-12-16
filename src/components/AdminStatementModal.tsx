@@ -30,7 +30,7 @@ function AdminStatementForm({
       `PC-CUSTOM-${String(existingIds.length + 1).padStart(2, "0")}`
   );
   const [domain, setDomain] = useState<DomainCategory>(
-    initialStatement?.domain ?? "OPEN INNOVATION"
+    initialStatement?.domain ?? "AI / ML"
   );
   const [status, setStatus] = useState<ProblemStatus>(
     initialStatement?.status ?? "Active"

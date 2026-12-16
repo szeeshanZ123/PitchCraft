@@ -42,9 +42,9 @@ export function Footer() {
               </div>
             </div>
             <p className="text-xs leading-relaxed text-[#94A3B8]">
-              10 rapid-fire technical problem statements across AI / ML, Data
-              Science, Cybersecurity, Web &amp; App Dev, and Open Innovation.
-              Research fast, architect boldly, and pitch in 5 minutes.
+              10 rapid-fire technical problem statements across 4 domains: AI /
+              ML, Data Science, Cybersecurity, and Web &amp; App Dev. Research
+              fast, architect boldly, and pitch in 5 minutes.
             </p>
             <div className="rounded-lg border border-[#D4A843]/25 bg-[#0F1420]/90 px-3.5 py-2.5 text-xs text-[#CBD5E1]">
               <p className="font-medium text-[#D4A843]">

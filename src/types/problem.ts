@@ -2,8 +2,7 @@ export type DomainCategory =
   | "AI / ML"
   | "DATA SCIENCE"
   | "CYBERSECURITY"
-  | "WEB & APP DEV"
-  | "OPEN INNOVATION";
+  | "WEB & APP DEV";
 
 export type ProblemStatus = "Active" | "Hidden";
 

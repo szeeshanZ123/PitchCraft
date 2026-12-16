@@ -34,10 +34,11 @@ function ProblemTimelineContent() {
       "DATA SCIENCE": 0,
       CYBERSECURITY: 0,
       "WEB & APP DEV": 0,
-      "OPEN INNOVATION": 0,
     };
     for (const ps of activeStatements) {
-      counts[ps.domain] = (counts[ps.domain] ?? 0) + 1;
+      if (ps.domain in counts) {
+        counts[ps.domain] = (counts[ps.domain] ?? 0) + 1;
+      }
     }
     return counts;
   }, [activeStatements]);
@@ -74,8 +75,8 @@ function ProblemTimelineContent() {
             THE PROBLEM TIMELINE
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm italic text-[#CBD5E1] sm:text-base">
-            &ldquo;10 challenges. 60 minutes on the clock. Lock your era, craft
-            your deck, and pitch.&rdquo;
+            &ldquo;10 challenges across 4 domains. 60 minutes on the clock. Lock
+            your era, craft your deck, and pitch.&rdquo;
           </p>
         </section>
 

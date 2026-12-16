@@ -218,15 +218,8 @@ export function PptStructureSection() {
                 <strong className="text-[#F8FAFC]">
                   Slides 1, 2, and 10 are mandatory
                 </strong>{" "}
-                for every squad (Wildcard teams must enter{" "}
-                <code className="rounded bg-[#1E293B] px-1.5 py-0.5 font-mono text-[11px] text-[#7DD3FC]">
-                  PC-OI-01
-                </code>{" "}
-                &amp;{" "}
-                <code className="rounded bg-[#1E293B] px-1.5 py-0.5 font-mono text-[11px] text-[#7DD3FC]">
-                  Open Innovation
-                </code>
-                ).
+                for every squad (include your chosen Problem Statement ID and
+                Selected Domain on Slide 1).
               </span>
             </li>
             <li className="flex items-start gap-2.5">

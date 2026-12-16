@@ -5,7 +5,6 @@ export const DOMAIN_CATEGORIES: DomainCategory[] = [
   "DATA SCIENCE",
   "CYBERSECURITY",
   "WEB & APP DEV",
-  "OPEN INNOVATION",
 ];
 
 export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
@@ -57,6 +56,32 @@ export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
       "Transparent verdict card showing confidence level, original source timestamp, and concise multilingual explanation.",
       "Privacy-preserving design ensuring personal chats are never scraped or stored without explicit user submission.",
       "Human-in-the-loop escalation linking viral hoaxes to verified public fact-check databases and official advisories.",
+    ],
+    status: "Active",
+    isOfficial: true,
+  },
+  {
+    id: "PC-AI-03",
+    domain: "AI / ML",
+    title: "Adaptive Skill-Gap & Personalized Study Path Generator",
+    leadQuote:
+      '"Generic playlists treat every learner like a blank slate while placement deadlines tick down. Architect a diagnostic engine that pinpoints exact skill gaps and builds an adaptive roadmap to industry readiness."',
+    summary:
+      "Students preparing for technical roles and placements waste hours on generic tutorials instead of following targeted learning paths aligned with their weak areas and evolving job roles.",
+    challengeBrief:
+      "Students preparing for technical roles and placements waste hours on generic tutorials instead of following targeted learning paths aligned with their weak areas and evolving job roles. College students preparing for campus placements, internships, and technical roles often follow one-size-fits-all roadmaps or random video playlists without knowing which core concepts they actually lack for their target roles. Conceptualize an AI-powered skill-gap diagnostic and adaptive study path generator that evaluates current competency, maps gaps against target role requirements, and sequences a personalized week-by-week learning roadmap with milestone tracking.",
+    realWorldContext:
+      "College students preparing for campus placements, internships, and technical roles often follow one-size-fits-all roadmaps or random video playlists without knowing which core concepts they actually lack for their target roles.",
+    beneficiaries:
+      "College students, placement cell coordinators, and self-paced technical learners.",
+    expectedSolution:
+      "Present a clear system architecture, diagnostic scoring workflow, personalized recommendation logic, and a clean solution pitch within the prescribed slide structure (no AI tools allowed during deck creation).",
+    focusAreas: [
+      "Skill-gap diagnostics via resume, project, or quick adaptive quiz inputs without lengthy baseline exams.",
+      "Role-specific competency mapping aligning target job descriptions (SWE, AI/ML, Data, Security) to core concepts.",
+      "Adaptive week-by-week learning roadmap generation tailored to weak areas, remaining time, and evolving roles.",
+      "Milestone progress tracking and dynamic recalibration as learners complete topics, labs, and assessments.",
+      "Placement cell coordinator insights highlighting cohort-wide readiness bottlenecks while preserving learner privacy.",
     ],
     status: "Active",
     isOfficial: true,
@@ -243,32 +268,6 @@ export const OFFICIAL_PROBLEM_STATEMENTS: ProblemStatement[] = [
     status: "Active",
     isOfficial: true,
   },
-  {
-    id: "PC-OI-01",
-    domain: "OPEN INNOVATION",
-    title: "Open Innovation (Wildcard Track)",
-    leadQuote:
-      '"Have a bold, original problem worth solving that sits outside the predefined tracks? Claim the Wildcard slot, prove why the pain is urgent, and pitch a grounded 1-hour technical blueprint."',
-    summary:
-      "Identify any genuine, pressing real-world problem—across education, healthcare, sustainability, campus life, accessibility, or local commerce—and pitch an original, practical technology-driven solution of your choice. Teams selecting this track must clearly justify why the problem matters and demonstrate technical feasibility within the 1-hour preparation window. (Mandatory Slide 1 Rule: List PC-OI-01 as Problem Statement ID and Open Innovation as Selected Domain.)",
-    challengeBrief:
-      "Not every transformative idea fits neatly into a predefined prompt. The Open Innovation Wildcard Track invites squads to identify an authentic, high-impact real-world challenge—across sustainability, campus operations, rural/local commerce, accessibility, civic tech, or healthcare—and craft an original, technically feasible solution blueprint within the 1-hour sprint. Judges will scrutinize problem validation just as heavily as solution design: vague buzzwords or AI-for-the-sake-of-AI pitches will lose marks to crisp, grounded engineering ideas with clear beneficiaries and realistic implementation paths.",
-    realWorldContext:
-      "Many winning competition ideas emerge directly from lived campus frustrations, neighborhood inefficiencies, or overlooked accessibility gaps observed firsthand by students.",
-    beneficiaries:
-      "Defined by the participating team based on their chosen real-world problem.",
-    expectedSolution:
-      "Within your 9–10 slide deck, dedicate extra clarity on Slide 3 to proving the problem exists with concrete evidence/scenarios, then walk judges cleanly through your system architecture, user workflow, differentiation, and realistic deployment roadmap. Mandatory Slide 1 Rule: Enter PC-OI-01 as Problem Statement ID and Open Innovation as Selected Domain.",
-    focusAreas: [
-      "Sharp problem definition backed by real-world scenarios, affected user personas, and measurable pain points.",
-      "Clear technical architecture showing realistic APIs, data flows, hardware/software stack, and edge-case handling.",
-      "Strong differentiation explaining why existing tools or manual workarounds fail to solve this gap.",
-      "Grounded feasibility & resource plan detailing cost, adoption barriers, and realistic MVP rollout.",
-      "Mandatory Slide 1 compliance: explicitly state PC-OI-01 as Problem Statement ID and Open Innovation as Selected Domain.",
-    ],
-    status: "Active",
-    isOfficial: true,
-  },
 ];
 
 export const JUDGING_RUBRIC = [
@@ -295,9 +294,9 @@ export const TEN_SLIDE_STRUCTURE: SlideSpec[] = [
     badge: "MANDATORY STRUCTURE",
     requirement: "Mandatory",
     details:
-      "Problem Statement ID, Idea Name, Selected Domain, and Reason for choosing. (For Wildcard: enter PC-OI-01 & Open Innovation.)",
+      "Problem Statement ID, Idea Name, Selected Domain, and Reason for choosing.",
     bullets: [
-      "Problem Statement ID (e.g., PC-AI-01 or PC-OI-01)",
+      "Problem Statement ID (e.g., PC-AI-01)",
       "Idea Name & Selected Domain",
       "Reason for choosing the problem",
     ],

@@ -73,8 +73,6 @@ export function ProblemDetailModal({
     }
   };
 
-  const isOpenInnovation = statement.id.toUpperCase() === "PC-OI-01";
-
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060B]/85 p-2.5 backdrop-blur-md sm:p-6"
@@ -259,19 +257,6 @@ export function ProblemDetailModal({
                 Presentation must follow the mandatory 10-slide structure
                 (Slides 1, 2, and 10 are mandatory).
               </li>
-              {isOpenInnovation && (
-                <li className="font-semibold text-[#FDE68A]">
-                  Slide 1 Rule: Enter{" "}
-                  <code className="rounded bg-[#991B1B]/45 px-1.5 py-0.5 font-mono text-xs text-white">
-                    PC-OI-01
-                  </code>{" "}
-                  as Problem Statement ID and{" "}
-                  <code className="rounded bg-[#991B1B]/45 px-1.5 py-0.5 font-mono text-xs text-white">
-                    Open Innovation
-                  </code>{" "}
-                  as Selected Domain.
-                </li>
-              )}
             </ul>
           </section>
 
