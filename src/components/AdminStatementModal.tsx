@@ -49,29 +49,6 @@ function AdminStatementForm({
   const [beneficiaries, setBeneficiaries] = useState(
     initialStatement?.beneficiaries ?? ""
   );
-  const [expectedSolution, setExpectedSolution] = useState(
-    initialStatement?.expectedSolution ??
-      "Present a conceptual 8-slide (+1 optional spare, max 9 slides) blind-judged deck covering system architecture, user workflow, technical feasibility, and real-world impact—no working code required."
-  );
-  const [focusAreas, setFocusAreas] = useState<
-    [string, string, string, string, string]
-  >(
-    initialStatement
-      ? ([...initialStatement.focusAreas] as [
-          string,
-          string,
-          string,
-          string,
-          string,
-        ])
-      : [
-          "Clear problem framing and target user validation.",
-          "End-to-end conceptual architecture and technical workflow.",
-          "Key differentiating features and usability design.",
-          "Practical feasibility, constraints, and edge-case handling.",
-          "Scalability roadmap and measurable beneficiary impact.",
-        ]
-  );
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -81,12 +58,6 @@ function AdminStatementForm({
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [onClose]);
-
-  const handleFocusChange = (index: number, value: string) => {
-    const next = [...focusAreas] as [string, string, string, string, string];
-    next[index] = value;
-    setFocusAreas(next);
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -100,11 +71,7 @@ function AdminStatementForm({
       return;
     }
     if (!title.trim() || !summary.trim() || !challengeBrief.trim()) {
-      setError("Title, Summary, and Challenge Brief are required.");
-      return;
-    }
-    if (focusAreas.some((area) => !area.trim())) {
-      setError("Please fill all 5 Key Pitch Focus Areas.");
+      setError("Title, Card Summary, and The Problem are required.");
       return;
     }
 
@@ -123,14 +90,6 @@ function AdminStatementForm({
         challengeBrief: challengeBrief.trim(),
         realWorldContext: realWorldContext.trim() || summary.trim(),
         beneficiaries: beneficiaries.trim() || "Defined target users",
-        expectedSolution: expectedSolution.trim(),
-        focusAreas: focusAreas.map((a) => a.trim()) as [
-          string,
-          string,
-          string,
-          string,
-          string,
-        ],
         isOfficial: initialStatement?.isOfficial ?? false,
       },
       isNew
@@ -225,7 +184,7 @@ function AdminStatementForm({
 
         <div>
           <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
-            Lead Quote (2-Sentence Modal Hook)
+            Tagline (Problem Hook)
           </label>
           <textarea
             rows={2}
@@ -250,7 +209,7 @@ function AdminStatementForm({
 
         <div>
           <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
-            The Challenge Brief (Full Description)
+            The Problem (2–4 Sentences)
           </label>
           <textarea
             rows={4}
@@ -264,7 +223,7 @@ function AdminStatementForm({
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
-              Real-World Context
+              Real-World Impact
             </label>
             <textarea
               rows={3}
@@ -276,7 +235,7 @@ function AdminStatementForm({
 
           <div>
             <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
-              Target Beneficiaries
+              Target Users
             </label>
             <textarea
               rows={3}
@@ -285,38 +244,6 @@ function AdminStatementForm({
               className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
             />
           </div>
-        </div>
-
-        <div>
-          <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
-            Expected Solution Direction (1-Hour Pitch Scope)
-          </label>
-          <textarea
-            rows={3}
-            value={expectedSolution}
-            onChange={(e) => setExpectedSolution(e.target.value)}
-            className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-brass)] uppercase">
-            Key Pitch Focus Areas (5 Points)
-          </label>
-          {focusAreas.map((area, index) => (
-            <div key={index} className="flex items-center gap-2">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--chrono-brass-soft)] font-mono text-xs font-bold text-[var(--chrono-brass)]">
-                {index + 1}
-              </span>
-              <input
-                type="text"
-                required
-                value={area}
-                onChange={(e) => handleFocusChange(index, e.target.value)}
-                className="w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-1.5 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
-              />
-            </div>
-          ))}
         </div>
 
         {error && (

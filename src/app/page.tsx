@@ -54,9 +54,9 @@ function ProblemTimelineContent() {
         ps.id.toLowerCase().includes(query) ||
         ps.title.toLowerCase().includes(query) ||
         ps.summary.toLowerCase().includes(query) ||
+        ps.challengeBrief.toLowerCase().includes(query) ||
         ps.domain.toLowerCase().includes(query) ||
-        ps.beneficiaries.toLowerCase().includes(query) ||
-        ps.focusAreas.some((area) => area.toLowerCase().includes(query))
+        ps.beneficiaries.toLowerCase().includes(query)
       );
     });
   }, [activeStatements, selectedDomain, searchQuery]);

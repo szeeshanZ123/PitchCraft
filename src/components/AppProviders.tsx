@@ -13,7 +13,7 @@ import { OFFICIAL_PROBLEM_STATEMENTS } from "@/data/problemStatements";
 import type { SprintTimerSnapshot } from "@/lib/timerStore";
 import { ProblemStatement, ProblemStatus } from "@/types/problem";
 
-const STORAGE_KEY = "pitchcraft_problem_statements_v4";
+const STORAGE_KEY = "pitchcraft_problem_statements_v5";
 const STORE_EVENT = "pitchcraft-local-store-change";
 const THEME_KEY = "pitchcraft_theme_v1";
 const THEME_EVENT = "pitchcraft-theme-change";

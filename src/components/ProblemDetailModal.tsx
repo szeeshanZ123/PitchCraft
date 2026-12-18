@@ -6,11 +6,9 @@ import {
   ArrowLeft,
   BookOpen,
   Check,
-  CheckCircle2,
   Clock,
   Copy,
   Flag,
-  Sparkles,
   X,
 } from "lucide-react";
 import { ProblemStatement } from "@/types/problem";
@@ -44,13 +42,12 @@ export function ProblemDetailModal({
       `PITCH CRAFT • ${statement.id} (${statement.domain})`,
       `${statement.title.toUpperCase()}`,
       "",
-      "THE CHALLENGE BRIEF:",
+      "THE PROBLEM:",
       statement.challengeBrief,
       "",
-      `AFFECTED USERS: ${statement.beneficiaries}`,
-      "",
-      "KEY PITCH FOCUS AREAS:",
-      ...statement.focusAreas.map((area, idx) => `${idx + 1}. ${area}`),
+      "REAL-WORLD IMPACT & USERS:",
+      statement.realWorldContext,
+      `Target Users: ${statement.beneficiaries}`,
     ].join("\n");
 
     try {
@@ -161,7 +158,7 @@ export function ProblemDetailModal({
             </span>
           </div>
 
-          {/* Title & Lead Quote */}
+          {/* Title & Tagline */}
           <div>
             <h2
               id="ps-modal-title"
@@ -176,29 +173,29 @@ export function ProblemDetailModal({
 
           <hr className="border-[var(--chrono-border-subtle)]" />
 
-          {/* Section 1: THE CHALLENGE BRIEF */}
+          {/* Section 1: THE PROBLEM */}
           <section className="space-y-2">
             <h3 className="flex items-center gap-2 font-serif text-xs font-bold tracking-[0.12em] text-[var(--chrono-brass)] uppercase sm:text-sm">
               <Flag className="h-4 w-4 text-[var(--chrono-cyan)]" />
-              <span>THE CHALLENGE BRIEF</span>
+              <span>THE PROBLEM</span>
             </h3>
             <p className="text-sm leading-relaxed text-[var(--chrono-text-soft)]">
               {statement.challengeBrief}
             </p>
           </section>
 
-          {/* Section 2: REAL-WORLD CONTEXT & AFFECTED USERS */}
+          {/* Section 2: REAL-WORLD IMPACT & USERS */}
           <section className="rounded-lg border border-[var(--chrono-border)] bg-[var(--chrono-panel)] p-4 sm:p-5">
             <h3 className="flex items-center gap-2 font-serif text-xs font-bold tracking-[0.12em] text-[var(--chrono-brass)] uppercase sm:text-sm">
               <BookOpen className="h-4 w-4 text-[var(--chrono-cyan)]" />
-              <span>REAL-WORLD CONTEXT &amp; AFFECTED USERS</span>
+              <span>REAL-WORLD IMPACT &amp; USERS</span>
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[var(--chrono-text-soft)]">
               {statement.realWorldContext}
             </p>
             <div className="mt-3 border-t border-[var(--chrono-border-subtle)] pt-2.5 text-xs text-[var(--chrono-muted)]">
               <span className="font-mono font-bold tracking-wider text-[var(--chrono-cyan-text)] uppercase">
-                Target Beneficiaries:{" "}
+                Target Users:{" "}
               </span>
               <span className="text-[var(--chrono-text)]">
                 {statement.beneficiaries}
@@ -206,45 +203,7 @@ export function ProblemDetailModal({
             </div>
           </section>
 
-          {/* Section 3: EXPECTED SOLUTION DIRECTION (1-HOUR PITCH SCOPE) */}
-          <section className="overflow-hidden rounded-lg border border-[var(--chrono-cyan-border)] bg-[var(--chrono-panel-alt)]">
-            <div className="flex items-center gap-2 border-b border-[var(--chrono-cyan-border)] bg-[var(--chrono-panel)] px-4 py-3 sm:px-5">
-              <Sparkles className="h-4 w-4 text-[var(--chrono-cyan)]" />
-              <h3 className="font-serif text-xs font-bold tracking-[0.12em] text-[var(--chrono-brass)] uppercase sm:text-sm">
-                EXPECTED SOLUTION DIRECTION (1-HOUR PITCH SCOPE)
-              </h3>
-            </div>
-            <div className="px-4 py-4 sm:px-5">
-              <p className="text-sm leading-relaxed text-[var(--chrono-text-soft)]">
-                {statement.expectedSolution}
-              </p>
-            </div>
-          </section>
-
-          {/* Section 4: KEY PITCH FOCUS AREAS */}
-          <section className="space-y-3">
-            <h3 className="flex items-center gap-2 font-serif text-xs font-bold tracking-[0.12em] text-[var(--chrono-brass)] uppercase sm:text-sm">
-              <CheckCircle2 className="h-4 w-4 text-[var(--chrono-cyan)]" />
-              <span>KEY PITCH FOCUS AREAS</span>
-            </h3>
-            <div className="space-y-2.5">
-              {statement.focusAreas.map((focus, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-start gap-3 rounded-lg border border-[var(--chrono-border-subtle)] bg-[var(--chrono-panel)] px-3.5 py-3"
-                >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--chrono-cyan-border)] bg-[var(--chrono-surface-solid)] font-mono text-xs font-bold text-[var(--chrono-cyan)]">
-                    {idx + 1}
-                  </span>
-                  <p className="text-sm leading-snug text-[var(--chrono-text)]">
-                    {focus}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Section 5: SPRINT CONSTRAINTS */}
+          {/* Section 3: SPRINT CONSTRAINTS */}
           <section className="rounded-lg border border-[var(--chrono-danger-border)] bg-[var(--chrono-danger-bg)] p-4 sm:p-5">
             <h3 className="flex items-center gap-2 font-serif text-xs font-bold tracking-[0.12em] text-[var(--chrono-danger-title)] uppercase sm:text-sm">
               <AlertTriangle className="h-4 w-4 text-[#EF4444]" />
@@ -252,18 +211,17 @@ export function ProblemDetailModal({
             </h3>
             <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-[var(--chrono-danger-text)] sm:text-sm">
               <li>
-                1-hour preparation window + 15-minute submission deadline
-                (followed by 5-min pitch + 2-min Q&amp;A).
+                <strong>Time:</strong> 1-hour prep + 15-min submission | 5-min
+                pitch + 2-min Q&amp;A
               </li>
               <li>
-                AI tools are strictly prohibited for generating ideas, content,
-                designs, or slides (internet research is allowed).
+                <strong>Format:</strong> 8 slides (+1 optional spare, max 9
+                total), blind judging — Team Name &amp; PS ID only (no
+                participant or college names)
               </li>
               <li>
-                Presentation must follow the 8-slide (+1 optional spare slide,
-                max 9 slides total) blind-judging format (Slides 01 &amp; 08 are
-                mandatory; use Team Name &amp; PS ID only—no participant or
-                college names).
+                <strong>Rules:</strong> Internet research allowed; AI tools
+                strictly prohibited for ideas, content, design, or slides
               </li>
             </ul>
           </section>

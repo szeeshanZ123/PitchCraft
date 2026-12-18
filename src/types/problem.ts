@@ -15,8 +15,6 @@ export interface ProblemStatement {
   challengeBrief: string;
   realWorldContext: string;
   beneficiaries: string;
-  expectedSolution: string;
-  focusAreas: [string, string, string, string, string];
   status: ProblemStatus;
   isOfficial?: boolean;
 }
