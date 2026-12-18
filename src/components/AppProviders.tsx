@@ -15,8 +15,12 @@ import { ProblemStatement, ProblemStatus } from "@/types/problem";
 
 const STORAGE_KEY = "pitchcraft_problem_statements_v4";
 const STORE_EVENT = "pitchcraft-local-store-change";
+const THEME_KEY = "pitchcraft_theme_v1";
+const THEME_EVENT = "pitchcraft-theme-change";
 const TIMER_CHANNEL = "pitchcraft_timer_sync";
 const URL_TIMER_FALLBACK_KEY = "pitchcraft_url_timer_fallback_v1";
+
+export type ChronosTheme = "dark" | "light";
 
 function resolveWithUrlFallback(data: SprintTimerSnapshot): SprintTimerSnapshot {
   if (typeof window === "undefined") return data;
@@ -133,6 +137,9 @@ interface AppContextValue {
   closeRulesModal: () => void;
   resetSignal: number;
   triggerTimelineReset: () => void;
+  theme: ChronosTheme;
+  toggleTheme: () => void;
+  setTheme: (next: ChronosTheme) => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -172,11 +179,39 @@ function subscribeHydration() {
   return () => {};
 }
 
+function subscribeTheme(callback: () => void) {
+  window.addEventListener("storage", callback);
+  window.addEventListener(THEME_EVENT, callback);
+  return () => {
+    window.removeEventListener("storage", callback);
+    window.removeEventListener(THEME_EVENT, callback);
+  };
+}
+
+function getThemeSnapshot(): ChronosTheme {
+  if (typeof window === "undefined") return "dark";
+  try {
+    const stored = window.localStorage.getItem(THEME_KEY);
+    if (stored === "light" || stored === "dark") return stored;
+    return window.document.documentElement.dataset.theme === "light"
+      ? "light"
+      : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
 export function AppProviders({ children }: { children: React.ReactNode }) {
   const hydrated = useSyncExternalStore(
     subscribeHydration,
     () => true,
     () => false
+  );
+
+  const theme = useSyncExternalStore<ChronosTheme>(
+    subscribeTheme,
+    getThemeSnapshot,
+    () => "dark"
   );
 
   const rawStatements = useSyncExternalStore(
@@ -488,6 +523,20 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     setResetSignal((prev) => prev + 1);
   }, []);
 
+  const setTheme = useCallback((next: ChronosTheme) => {
+    try {
+      window.localStorage.setItem(THEME_KEY, next);
+      window.document.documentElement.dataset.theme = next;
+      window.dispatchEvent(new Event(THEME_EVENT));
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  const toggleTheme = useCallback(() => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  }, [theme, setTheme]);
+
   const value = useMemo<AppContextValue>(
     () => ({
       statements,
@@ -512,6 +561,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       closeRulesModal,
       resetSignal,
       triggerTimelineReset,
+      theme,
+      toggleTheme,
+      setTheme,
     }),
     [
       statements,
@@ -536,6 +588,9 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
       closeRulesModal,
       resetSignal,
       triggerTimelineReset,
+      theme,
+      toggleTheme,
+      setTheme,
     ]
   );
 

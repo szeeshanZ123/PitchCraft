@@ -2,7 +2,122 @@
 
 :root {
   --background: #07090e;
-  --foreground: #f4efe6;
+  --foreground: #f8fafc;
+  --chrono-bg: #07090e;
+  --chrono-bg-radial: radial-gradient(
+      ellipse 85% 52% at 50% 0%,
+      rgba(13, 19, 34, 0.96) 0%,
+      rgba(7, 9, 14, 0) 75%
+    ),
+    radial-gradient(
+      circle at 50% 18%,
+      rgba(212, 168, 67, 0.09) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 82% 24%,
+      rgba(56, 189, 248, 0.065) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 18% 76%,
+      rgba(212, 168, 67, 0.06) 0%,
+      transparent 44%
+    );
+  --chrono-surface: rgba(15, 20, 32, 0.92);
+  --chrono-surface-solid: #0f1420;
+  --chrono-panel: #07090e;
+  --chrono-panel-alt: #0d1628;
+  --chrono-card: rgba(15, 20, 32, 0.95);
+  --chrono-card-hover: #131a29;
+  --chrono-text: #f8fafc;
+  --chrono-text-soft: #cbd5e1;
+  --chrono-muted: #94a3b8;
+  --chrono-dim: #64748b;
+  --chrono-brass: #d4a843;
+  --chrono-brass-bright: #f59e0b;
+  --chrono-brass-text: #fde68a;
+  --chrono-brass-soft: rgba(212, 168, 67, 0.12);
+  --chrono-brass-btn-bg: #d4a843;
+  --chrono-brass-btn-hover: #f59e0b;
+  --chrono-brass-btn-text: #07090e;
+  --chrono-cyan: #38bdf8;
+  --chrono-cyan-text: #7dd3fc;
+  --chrono-cyan-soft: rgba(56, 189, 248, 0.1);
+  --chrono-border: rgba(212, 168, 67, 0.3);
+  --chrono-border-subtle: rgba(212, 168, 67, 0.2);
+  --chrono-border-strong: rgba(212, 168, 67, 0.65);
+  --chrono-cyan-border: rgba(56, 189, 248, 0.35);
+  --chrono-danger-bg: #1b0f14;
+  --chrono-danger-border: rgba(239, 68, 68, 0.42);
+  --chrono-danger-title: #fca5a5;
+  --chrono-danger-text: #fecaca;
+  --chrono-modal-backdrop: rgba(4, 6, 11, 0.85);
+  --chrono-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+  --chrono-card-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --chrono-dial-opacity: 0.14;
+  --chrono-grid-opacity: 0.045;
+  --chrono-track: #161e31;
+}
+
+html[data-theme="light"] {
+  --background: #f5f1e6;
+  --foreground: #0f172a;
+  --chrono-bg: #f5f1e6;
+  --chrono-bg-radial: radial-gradient(
+      ellipse 85% 52% at 50% 0%,
+      rgba(255, 252, 244, 0.94) 0%,
+      rgba(245, 241, 230, 0) 75%
+    ),
+    radial-gradient(
+      circle at 50% 18%,
+      rgba(180, 123, 22, 0.1) 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      circle at 82% 24%,
+      rgba(2, 132, 199, 0.08) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 18% 76%,
+      rgba(180, 123, 22, 0.08) 0%,
+      transparent 44%
+    );
+  --chrono-surface: rgba(255, 253, 248, 0.92);
+  --chrono-surface-solid: #fffdf8;
+  --chrono-panel: #ece4d2;
+  --chrono-panel-alt: #e6f2f9;
+  --chrono-card: #fffefb;
+  --chrono-card-hover: #ffffff;
+  --chrono-text: #0f172a;
+  --chrono-text-soft: #334155;
+  --chrono-muted: #475569;
+  --chrono-dim: #64748b;
+  --chrono-brass: #9a6b12;
+  --chrono-brass-bright: #b45309;
+  --chrono-brass-text: #78350f;
+  --chrono-brass-soft: rgba(154, 107, 18, 0.11);
+  --chrono-brass-btn-bg: #b47b16;
+  --chrono-brass-btn-hover: #9a6b12;
+  --chrono-brass-btn-text: #fffdf8;
+  --chrono-cyan: #0284c7;
+  --chrono-cyan-text: #0369a1;
+  --chrono-cyan-soft: rgba(2, 132, 199, 0.1);
+  --chrono-border: rgba(154, 107, 18, 0.28);
+  --chrono-border-subtle: rgba(154, 107, 18, 0.18);
+  --chrono-border-strong: rgba(154, 107, 18, 0.58);
+  --chrono-cyan-border: rgba(2, 132, 199, 0.35);
+  --chrono-danger-bg: #fef2f2;
+  --chrono-danger-border: rgba(185, 28, 28, 0.32);
+  --chrono-danger-title: #991b1b;
+  --chrono-danger-text: #7f1d1d;
+  --chrono-modal-backdrop: rgba(15, 23, 42, 0.52);
+  --chrono-shadow: 0 18px 48px rgba(15, 23, 42, 0.1);
+  --chrono-card-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  --chrono-dial-opacity: 0.18;
+  --chrono-grid-opacity: 0.07;
+  --chrono-track: #e2d9c5;
 }
 
 @theme inline {
@@ -18,15 +133,18 @@ html {
 }
 
 body {
-  background-color: #07090e;
-  color: #f4efe6;
+  background-color: var(--chrono-bg);
+  color: var(--chrono-text);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
 }
 
 ::selection {
   background-color: rgba(56, 189, 248, 0.28);
-  color: #f8fafc;
+  color: var(--chrono-text);
 }
 
 /* Custom precision brass & obsidian scrollbar */
@@ -36,17 +154,17 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #07090e;
+  background: var(--chrono-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b261b;
+  background: var(--chrono-border-strong);
   border-radius: 9999px;
-  border: 2px solid #07090e;
+  border: 2px solid var(--chrono-bg);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #d4a843;
+  background: var(--chrono-brass);
 }
 
 @keyframes spinChronos {

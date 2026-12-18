@@ -93,8 +93,8 @@ function readLocalState(): SprintTimerState {
 
   for (const filePath of getTimerFilePaths()) {
     try {
-      if (fs.existsSync(filePath)) {
-        const content = fs.readFileSync(filePath, "utf8");
+      if (fs.existsSync(/*turbopackIgnore: true*/ filePath)) {
+        const content = fs.readFileSync(/*turbopackIgnore: true*/ filePath, "utf8");
         const parsed = sanitizeState(JSON.parse(content));
         if (parsed.updatedAtMs >= newest.updatedAtMs) {
           newest = parsed;
@@ -114,7 +114,7 @@ function writeLocalState(next: SprintTimerState): void {
   const serialized = JSON.stringify(next);
   for (const filePath of getTimerFilePaths()) {
     try {
-      fs.writeFileSync(filePath, serialized, "utf8");
+      fs.writeFileSync(/*turbopackIgnore: true*/ filePath, serialized, "utf8");
       return;
     } catch {
       // Fall back to tmpdir if cwd is read-only

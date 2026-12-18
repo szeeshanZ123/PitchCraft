@@ -39,20 +39,23 @@ export function TemporalHud() {
           : "AWAITING TIMEKEEPER START";
 
   return (
-    <div className="mx-auto mt-7 max-w-7xl rounded-xl border border-[#D4A843]/30 bg-[#0F1420]/90 p-4 shadow-[0_16px_48px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(56,189,248,0.12)] backdrop-blur-md sm:px-6 sm:py-4">
+    <div
+      className="mx-auto mt-7 max-w-7xl rounded-xl border border-[var(--chrono-border)] bg-[var(--chrono-surface)] p-4 backdrop-blur-md transition-colors sm:px-6 sm:py-4"
+      style={{ boxShadow: "var(--chrono-shadow)" }}
+    >
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         {/* Left: Read-Only Synced Digital + Analog Sprint Clock Widget */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[#D4A843]/25 bg-[#07090E]/85 px-4 py-3 sm:justify-start">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-4 py-3 sm:justify-start">
           <div className="flex items-center gap-3.5">
             {/* Analog Chronometer Mini Dial */}
-            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#D4A843]/50 bg-[#0D1322] shadow-[0_0_18px_rgba(56,189,248,0.15)]">
+            <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--chrono-border-strong)] bg-[var(--chrono-panel-alt)] shadow-[0_0_18px_var(--chrono-cyan-soft)]">
               <svg viewBox="0 0 48 48" className="h-11 w-11" fill="none">
                 <circle
                   cx="24"
                   cy="24"
                   r="20"
-                  stroke="#D4A843"
-                  strokeOpacity="0.45"
+                  stroke="var(--chrono-brass)"
+                  strokeOpacity="0.5"
                   strokeWidth="1"
                   strokeDasharray="2 3"
                 />
@@ -62,7 +65,7 @@ export function TemporalHud() {
                   y1="24"
                   x2="24"
                   y2="11"
-                  stroke="#D4A843"
+                  stroke="var(--chrono-brass)"
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   transform={`rotate(${minuteHandDeg} 24 24)`}
@@ -73,12 +76,12 @@ export function TemporalHud() {
                   y1="27"
                   x2="24"
                   y2="7"
-                  stroke="#38BDF8"
+                  stroke="var(--chrono-cyan)"
                   strokeWidth="1.3"
                   strokeLinecap="round"
                   transform={`rotate(${secondHandDeg} 24 24)`}
                 />
-                <circle cx="24" cy="24" r="2.2" fill="#38BDF8" />
+                <circle cx="24" cy="24" r="2.2" fill="var(--chrono-cyan)" />
               </svg>
             </div>
 
@@ -87,13 +90,13 @@ export function TemporalHud() {
                 <span
                   className={`h-2 w-2 rounded-full ${
                     isRunning
-                      ? "animate-pulse bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]"
+                      ? "animate-pulse bg-[var(--chrono-cyan)] shadow-[0_0_8px_var(--chrono-cyan)]"
                       : isComplete
                         ? "bg-[#EF4444]"
-                        : "bg-[#D4A843]"
+                        : "bg-[var(--chrono-brass)]"
                   }`}
                 />
-                <span className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[#94A3B8] uppercase">
+                <span className="font-mono text-[10px] font-semibold tracking-[0.16em] text-[var(--chrono-muted)] uppercase">
                   {statusLabel}
                 </span>
               </div>
@@ -101,10 +104,10 @@ export function TemporalHud() {
                 <span
                   className={
                     isComplete
-                      ? "text-[#FCA5A5]"
+                      ? "text-[var(--chrono-danger-title)]"
                       : isRunning
-                        ? "text-[#38BDF8]"
-                        : "text-[#F8FAFC]"
+                        ? "text-[var(--chrono-cyan)]"
+                        : "text-[var(--chrono-text)]"
                   }
                 >
                   {formatChronoTime(secondsLeft)}
@@ -113,8 +116,8 @@ export function TemporalHud() {
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-md border border-[#D4A843]/25 bg-[#0F1420] px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-[#94A3B8] uppercase">
-            <Lock className="h-3 w-3 text-[#D4A843]" />
+          <div className="inline-flex items-center gap-1.5 rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-surface-solid)] px-2.5 py-1 font-mono text-[10px] font-medium tracking-wider text-[var(--chrono-muted)] uppercase">
+            <Lock className="h-3 w-3 text-[var(--chrono-brass)]" />
             <span>Timekeeper Controlled</span>
           </div>
         </div>
@@ -130,16 +133,16 @@ export function TemporalHud() {
                 key={item.stage}
                 className={`relative flex flex-col justify-center rounded-lg border px-3.5 py-2.5 transition-colors ${
                   stageActive || isPrimary
-                    ? "border-[#38BDF8]/40 bg-[#0D1628]/90 shadow-[0_0_20px_rgba(56,189,248,0.08)]"
-                    : "border-[#D4A843]/22 bg-[#090D16]/85"
+                    ? "border-[var(--chrono-cyan-border)] bg-[var(--chrono-panel-alt)] shadow-[0_0_20px_var(--chrono-cyan-soft)]"
+                    : "border-[var(--chrono-border-subtle)] bg-[var(--chrono-panel)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`font-mono text-[10px] font-bold tracking-wider uppercase ${
                       stageActive || isPrimary
-                        ? "text-[#38BDF8]"
-                        : "text-[#D4A843]"
+                        ? "text-[var(--chrono-cyan-text)]"
+                        : "text-[var(--chrono-brass)]"
                     }`}
                   >
                     {item.stage} • {item.duration}
@@ -147,14 +150,14 @@ export function TemporalHud() {
                   <span
                     className={`h-1.5 w-1.5 rounded-full ${
                       stageActive
-                        ? "animate-pulse bg-[#38BDF8]"
+                        ? "animate-pulse bg-[var(--chrono-cyan)]"
                         : isPrimary
-                          ? "bg-[#38BDF8]/65"
-                          : "bg-[#D4A843]/50"
+                          ? "bg-[var(--chrono-cyan)] opacity-70"
+                          : "bg-[var(--chrono-brass)] opacity-55"
                     }`}
                   />
                 </div>
-                <p className="mt-1 text-xs font-medium text-[#E2E8F0]">
+                <p className="mt-1 text-xs font-medium text-[var(--chrono-text)]">
                   {item.label}
                 </p>
               </div>

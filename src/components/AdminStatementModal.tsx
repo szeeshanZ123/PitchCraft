@@ -139,11 +139,12 @@ function AdminStatementForm({
 
   return (
     <div
-      className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#D4A843]/50 bg-[#0F1420] text-[#F8FAFC] shadow-[0_24px_80px_rgba(0,0,0,0.9)]"
+      className="flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[var(--chrono-border-strong)] bg-[var(--chrono-surface-solid)] text-[var(--chrono-text)]"
+      style={{ boxShadow: "var(--chrono-shadow)" }}
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="flex items-center justify-between border-b border-[#D4A843]/30 bg-[#07090E] px-5 py-4">
-        <h2 className="font-serif text-base font-bold tracking-wider text-[#D4A843] uppercase">
+      <div className="flex items-center justify-between border-b border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-5 py-4">
+        <h2 className="font-serif text-base font-bold tracking-wider text-[var(--chrono-brass)] uppercase">
           {isNew
             ? "ADD NEW PROBLEM STATEMENT"
             : `EDIT STATEMENT • ${initialStatement.id}`}
@@ -151,7 +152,7 @@ function AdminStatementForm({
         <button
           type="button"
           onClick={onClose}
-          className="cursor-pointer rounded p-1 text-[#A8A29E] hover:bg-white/10 hover:text-white"
+          className="cursor-pointer rounded p-1 text-[var(--chrono-muted)] hover:bg-[var(--chrono-brass-soft)] hover:text-[var(--chrono-text)]"
           aria-label="Close editor"
         >
           <X className="h-4 w-4" />
@@ -164,7 +165,7 @@ function AdminStatementForm({
       >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
-            <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+            <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
               PS ID
             </label>
             <input
@@ -172,18 +173,18 @@ function AdminStatementForm({
               value={id}
               disabled={!isNew}
               onChange={(e) => setId(e.target.value)}
-              className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 font-mono text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none disabled:opacity-60"
+              className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 font-mono text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none disabled:opacity-60"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+            <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
               Domain
             </label>
             <select
               value={domain}
               onChange={(e) => setDomain(e.target.value as DomainCategory)}
-              className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 font-mono text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 font-mono text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
             >
               {DOMAIN_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -194,13 +195,13 @@ function AdminStatementForm({
           </div>
 
           <div>
-            <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+            <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
               Visibility Status
             </label>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value as ProblemStatus)}
-              className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 font-mono text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 font-mono text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
             >
               <option value="Active">Active (Visible on Timeline)</option>
               <option value="Hidden">Hidden (Withheld)</option>
@@ -209,7 +210,7 @@ function AdminStatementForm({
         </div>
 
         <div>
-          <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+          <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
             Title
           </label>
           <input
@@ -218,24 +219,24 @@ function AdminStatementForm({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g., Vernacular Voice Assistant for Essential Public Services"
-            className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 text-sm text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 text-sm text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+          <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
             Lead Quote (2-Sentence Modal Hook)
           </label>
           <textarea
             rows={2}
             value={leadQuote}
             onChange={(e) => setLeadQuote(e.target.value)}
-            className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+          <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
             Card Summary (3-Line Preview)
           </label>
           <textarea
@@ -243,12 +244,12 @@ function AdminStatementForm({
             required
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
-            className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
           />
         </div>
 
         <div>
-          <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+          <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
             The Challenge Brief (Full Description)
           </label>
           <textarea
@@ -256,55 +257,55 @@ function AdminStatementForm({
             required
             value={challengeBrief}
             onChange={(e) => setChallengeBrief(e.target.value)}
-            className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
           />
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+            <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
               Real-World Context
             </label>
             <textarea
               rows={3}
               value={realWorldContext}
               onChange={(e) => setRealWorldContext(e.target.value)}
-              className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+            <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
               Target Beneficiaries
             </label>
             <textarea
               rows={3}
               value={beneficiaries}
               onChange={(e) => setBeneficiaries(e.target.value)}
-              className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+              className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <label className="block font-mono text-[11px] font-semibold text-[#D6D3D1] uppercase">
+          <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-text-soft)] uppercase">
             Expected Solution Direction (1-Hour Pitch Scope)
           </label>
           <textarea
             rows={3}
             value={expectedSolution}
             onChange={(e) => setExpectedSolution(e.target.value)}
-            className="mt-1 w-full rounded-md border border-[#85642B]/40 bg-[#0B0D12] px-3 py-2 text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+            className="mt-1 w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-2 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
           />
         </div>
 
         <div className="space-y-2">
-          <label className="block font-mono text-[11px] font-semibold text-[#D4A338] uppercase">
+          <label className="block font-mono text-[11px] font-semibold text-[var(--chrono-brass)] uppercase">
             Key Pitch Focus Areas (5 Points)
           </label>
           {focusAreas.map((area, index) => (
             <div key={index} className="flex items-center gap-2">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#D4A338]/20 font-mono text-xs font-bold text-[#D4A338]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--chrono-brass-soft)] font-mono text-xs font-bold text-[var(--chrono-brass)]">
                 {index + 1}
               </span>
               <input
@@ -312,29 +313,29 @@ function AdminStatementForm({
                 required
                 value={area}
                 onChange={(e) => handleFocusChange(index, e.target.value)}
-                className="w-full rounded-md border border-[#85642B]/35 bg-[#0B0D12] px-3 py-1.5 text-xs text-[#F4EFE6] focus:border-[#D4A338] focus:outline-none"
+                className="w-full rounded-md border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-3 py-1.5 text-xs text-[var(--chrono-text)] focus:border-[var(--chrono-cyan)] focus:outline-none"
               />
             </div>
           ))}
         </div>
 
         {error && (
-          <div className="rounded-md border border-[#B91C1C]/60 bg-[#B91C1C]/15 px-3 py-2 text-xs text-[#FCA5A5]">
+          <div className="rounded-md border border-[var(--chrono-danger-border)] bg-[var(--chrono-danger-bg)] px-3 py-2 text-xs text-[var(--chrono-danger-title)]">
             {error}
           </div>
         )}
 
-        <div className="flex items-center justify-end gap-3 border-t border-[#85642B]/25 pt-4">
+        <div className="flex items-center justify-end gap-3 border-t border-[var(--chrono-border-subtle)] pt-4">
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-md border border-[#85642B]/40 px-4 py-2 font-mono text-xs text-[#D6D3D1] hover:bg-white/5"
+            className="cursor-pointer rounded-md border border-[var(--chrono-border)] px-4 py-2 font-mono text-xs text-[var(--chrono-text-soft)] hover:bg-[var(--chrono-panel)]"
           >
             Cancel
           </button>
           <button
             type="submit"
-            className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[#D4A843] px-4 py-2 font-mono text-xs font-bold text-[#07090E] hover:bg-[#F59E0B]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-md bg-[var(--chrono-brass-btn-bg)] px-4 py-2 font-mono text-xs font-bold text-[var(--chrono-brass-btn-text)] hover:bg-[var(--chrono-brass-btn-hover)]"
           >
             <Save className="h-3.5 w-3.5" />
             <span>{isNew ? "CREATE STATEMENT" : "SAVE CHANGES"}</span>
@@ -356,7 +357,8 @@ export function AdminStatementModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 backdrop-blur-sm sm:p-6"
+      style={{ backgroundColor: "var(--chrono-modal-backdrop)" }}
       onClick={onClose}
       role="dialog"
       aria-modal="true"

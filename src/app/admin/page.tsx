@@ -19,7 +19,7 @@ export default function AdminPage() {
 
       <main className="relative z-10 flex flex-1 flex-col">
         {!hydrated || !authChecked ? (
-          <div className="flex flex-1 items-center justify-center py-20 font-mono text-xs tracking-widest text-[#D4A843] uppercase">
+          <div className="flex flex-1 items-center justify-center py-20 font-mono text-xs tracking-widest text-[var(--chrono-brass)] uppercase">
             SYNCHRONIZING TIMEKEEPER&apos;S LOG...
           </div>
         ) : isAdminAuthenticated ? (

@@ -21,62 +21,63 @@ export function ProblemCard({ statement, onSelect }: ProblemCardProps) {
           onSelect(statement);
         }
       }}
-      className="group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-lg border border-[#D4A843]/28 bg-[#0F1420]/95 p-4 text-[#F8FAFC] shadow-[0_8px_24px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(56,189,248,0.12)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#D4A843]/80 hover:bg-[#131A29] hover:shadow-[0_12px_32px_rgba(212,168,67,0.14),0_0_22px_rgba(56,189,248,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
+      style={{ boxShadow: "var(--chrono-card-shadow)" }}
+      className="group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-lg border border-[var(--chrono-border)] bg-[var(--chrono-card)] p-4 text-[var(--chrono-text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--chrono-border-strong)] hover:bg-[var(--chrono-card-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--chrono-cyan)]"
     >
       {/* Precision Chronometer Corner Ticks */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l border-t border-[#D4A843]/45 transition-colors group-hover:border-[#38BDF8]"
+        className="pointer-events-none absolute left-1.5 top-1.5 h-2.5 w-2.5 border-l border-t border-[var(--chrono-border-strong)] transition-colors group-hover:border-[var(--chrono-cyan)]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-1.5 top-1.5 h-2.5 w-2.5 border-r border-t border-[#D4A843]/45 transition-colors group-hover:border-[#38BDF8]"
+        className="pointer-events-none absolute right-1.5 top-1.5 h-2.5 w-2.5 border-r border-t border-[var(--chrono-border-strong)] transition-colors group-hover:border-[var(--chrono-cyan)]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1.5 left-1.5 h-2.5 w-2.5 border-b border-l border-[#D4A843]/35 transition-colors group-hover:border-[#D4A843]"
+        className="pointer-events-none absolute bottom-1.5 left-1.5 h-2.5 w-2.5 border-b border-l border-[var(--chrono-border)] transition-colors group-hover:border-[var(--chrono-brass)]"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b border-r border-[#D4A843]/35 transition-colors group-hover:border-[#D4A843]"
+        className="pointer-events-none absolute bottom-1.5 right-1.5 h-2.5 w-2.5 border-b border-r border-[var(--chrono-border)] transition-colors group-hover:border-[var(--chrono-brass)]"
       />
 
       <div>
         {/* Top Row: Pulsing gold/cyan time-dot + PS ID badge on left, Domain pill on right */}
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex items-center gap-2 rounded border border-[#D4A843]/30 bg-[#07090E]/90 px-2 py-1">
+          <div className="inline-flex items-center gap-2 rounded border border-[var(--chrono-border)] bg-[var(--chrono-panel)] px-2 py-1">
             <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38BDF8] opacity-65" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#D4A843] group-hover:bg-[#38BDF8] transition-colors" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--chrono-cyan)] opacity-65" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--chrono-brass)] transition-colors group-hover:bg-[var(--chrono-cyan)]" />
             </span>
-            <span className="font-mono text-[11px] font-bold tracking-wider text-[#FDE68A]">
+            <span className="font-mono text-[11px] font-bold tracking-wider text-[var(--chrono-brass-text)]">
               {statement.id}
             </span>
           </div>
 
-          <span className="rounded border border-[#38BDF8]/25 bg-[#38BDF8]/10 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#7DD3FC] uppercase">
+          <span className="rounded border border-[var(--chrono-cyan-border)] bg-[var(--chrono-cyan-soft)] px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[var(--chrono-cyan-text)] uppercase">
             {statement.domain}
           </span>
         </div>
 
         {/* Title */}
-        <h3 className="mt-3.5 font-serif text-[15px] leading-snug font-bold tracking-tight text-[#F8FAFC] uppercase transition-colors group-hover:text-[#F59E0B]">
+        <h3 className="mt-3.5 font-serif text-[15px] leading-snug font-bold tracking-tight text-[var(--chrono-text)] uppercase transition-colors group-hover:text-[var(--chrono-brass-bright)]">
           {statement.title}
         </h3>
 
         {/* Summary: 3-line clamp */}
-        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[#CBD5E1]">
+        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-[var(--chrono-text-soft)]">
           {statement.summary}
         </p>
       </div>
 
       {/* Footer separated by subtle brass hairline */}
-      <div className="mt-4 flex items-center justify-between border-t border-[#D4A843]/20 pt-3">
-        <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#94A3B8]">
-          <Clock className="h-3.5 w-3.5 text-[#38BDF8] transition-transform duration-500 group-hover:rotate-45" />
+      <div className="mt-4 flex items-center justify-between border-t border-[var(--chrono-border-subtle)] pt-3">
+        <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium text-[var(--chrono-muted)]">
+          <Clock className="h-3.5 w-3.5 text-[var(--chrono-cyan)] transition-transform duration-500 group-hover:rotate-45" />
           <span>60 MIN WINDOW</span>
         </div>
-        <span className="font-mono text-[11px] font-bold tracking-wider text-[#D4A843] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#38BDF8]">
+        <span className="font-mono text-[11px] font-bold tracking-wider text-[var(--chrono-brass)] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[var(--chrono-cyan-text)]">
           UNLOCK BRIEF →
         </span>
       </div>

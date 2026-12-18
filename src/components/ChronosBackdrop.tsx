@@ -6,20 +6,20 @@ export function ChronosBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#07090E]"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[var(--chrono-bg)] transition-colors duration-300"
     >
-      {/* Deep Temporal Obsidian + Radial Midnight-Blue & Brass Depth */}
+      {/* Radial Depth & Aura */}
       <div
         className="absolute inset-0"
         style={{
-          background:
-            "radial-gradient(ellipse 85% 52% at 50% 0%, rgba(13, 19, 34, 0.96) 0%, rgba(7, 9, 14, 0) 75%), radial-gradient(circle at 50% 18%, rgba(212, 168, 67, 0.09) 0%, transparent 48%), radial-gradient(circle at 82% 24%, rgba(56, 189, 248, 0.065) 0%, transparent 42%), radial-gradient(circle at 18% 76%, rgba(212, 168, 67, 0.06) 0%, transparent 44%)",
+          background: "var(--chrono-bg-radial)",
         }}
       />
 
       {/* Precision Temporal Coordinate Grid */}
       <svg
-        className="absolute inset-0 h-full w-full opacity-[0.045]"
+        className="absolute inset-0 h-full w-full"
+        style={{ opacity: "var(--chrono-grid-opacity)" }}
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -32,7 +32,7 @@ export function ChronosBackdrop() {
             <path
               d="M 160 0 L 0 0 0 160"
               fill="none"
-              stroke="#D4A843"
+              stroke="var(--chrono-brass)"
               strokeWidth="0.6"
             />
             <circle
@@ -40,7 +40,7 @@ export function ChronosBackdrop() {
               cy="80"
               r="38"
               fill="none"
-              stroke="#38BDF8"
+              stroke="var(--chrono-cyan)"
               strokeWidth="0.45"
               strokeDasharray="2 6"
             />
@@ -50,7 +50,10 @@ export function ChronosBackdrop() {
       </svg>
 
       {/* Large Centered Hero Astrolabe / Chronometer Dial */}
-      <div className="absolute left-1/2 top-[-120px] h-[640px] w-[640px] -translate-x-1/2 opacity-[0.14] sm:top-[-100px] sm:h-[780px] sm:w-[780px]">
+      <div
+        className="absolute left-1/2 top-[-120px] h-[640px] w-[640px] -translate-x-1/2 sm:top-[-100px] sm:h-[780px] sm:w-[780px]"
+        style={{ opacity: "var(--chrono-dial-opacity)" }}
+      >
         {/* Outer Rotating Brass Ring + Degree Tick Marks + Roman Numerals */}
         <svg
           viewBox="0 0 600 600"
@@ -62,14 +65,14 @@ export function ChronosBackdrop() {
             cx="300"
             cy="300"
             r="282"
-            stroke="#D4A843"
+            stroke="var(--chrono-brass)"
             strokeWidth="1.4"
           />
           <circle
             cx="300"
             cy="300"
             r="268"
-            stroke="#D4A843"
+            stroke="var(--chrono-brass)"
             strokeWidth="0.9"
             strokeDasharray="4 6"
           />
@@ -77,12 +80,12 @@ export function ChronosBackdrop() {
             cx="300"
             cy="300"
             r="228"
-            stroke="#38BDF8"
+            stroke="var(--chrono-cyan)"
             strokeWidth="0.9"
             strokeOpacity="0.65"
           />
 
-          {/* 60 Precision Degree / Minute Ticks (integer coordinates + rotate for exact SSR/client parity) */}
+          {/* 60 Precision Degree / Minute Ticks */}
           {Array.from({ length: 60 }).map((_, idx) => {
             const isMajor = idx % 5 === 0;
             return (
@@ -93,7 +96,7 @@ export function ChronosBackdrop() {
                 x2="300"
                 y2="22"
                 transform={`rotate(${idx * 6} 300 300)`}
-                stroke={isMajor ? "#D4A843" : "#94A3B8"}
+                stroke={isMajor ? "var(--chrono-brass)" : "var(--chrono-muted)"}
                 strokeWidth={isMajor ? "2" : "0.85"}
               />
             );
@@ -108,7 +111,7 @@ export function ChronosBackdrop() {
               x2="300"
               y2="8"
               transform={`rotate(${idx * 10} 300 300)`}
-              stroke="#D4A843"
+              stroke="var(--chrono-brass)"
               strokeWidth="3.5"
             />
           ))}
@@ -118,7 +121,7 @@ export function ChronosBackdrop() {
             x="300"
             y="62"
             textAnchor="middle"
-            fill="#D4A843"
+            fill="var(--chrono-brass)"
             fontSize="16"
             fontFamily="serif"
             fontWeight="700"
@@ -129,7 +132,7 @@ export function ChronosBackdrop() {
             x="538"
             y="306"
             textAnchor="middle"
-            fill="#D4A843"
+            fill="var(--chrono-brass)"
             fontSize="16"
             fontFamily="serif"
             fontWeight="700"
@@ -140,7 +143,7 @@ export function ChronosBackdrop() {
             x="300"
             y="548"
             textAnchor="middle"
-            fill="#D4A843"
+            fill="var(--chrono-brass)"
             fontSize="16"
             fontFamily="serif"
             fontWeight="700"
@@ -151,7 +154,7 @@ export function ChronosBackdrop() {
             x="62"
             y="306"
             textAnchor="middle"
-            fill="#D4A843"
+            fill="var(--chrono-brass)"
             fontSize="16"
             fontFamily="serif"
             fontWeight="700"
@@ -171,7 +174,7 @@ export function ChronosBackdrop() {
             cx="300"
             cy="300"
             r="190"
-            stroke="#D4A843"
+            stroke="var(--chrono-brass)"
             strokeWidth="1.1"
             strokeDasharray="10 6"
           />
@@ -179,12 +182,18 @@ export function ChronosBackdrop() {
             cx="300"
             cy="300"
             r="142"
-            stroke="#38BDF8"
+            stroke="var(--chrono-cyan)"
             strokeWidth="0.9"
             strokeDasharray="3 7"
             strokeOpacity="0.65"
           />
-          <circle cx="300" cy="300" r="88" stroke="#D4A843" strokeWidth="1.2" />
+          <circle
+            cx="300"
+            cy="300"
+            r="88"
+            stroke="var(--chrono-brass)"
+            strokeWidth="1.2"
+          />
           {Array.from({ length: 8 }).map((_, idx) => (
             <line
               key={`spoke-${idx}`}
@@ -193,7 +202,7 @@ export function ChronosBackdrop() {
               x2="300"
               y2="110"
               transform={`rotate(${idx * 45} 300 300)`}
-              stroke="#D4A843"
+              stroke="var(--chrono-brass)"
               strokeWidth="0.9"
               strokeOpacity="0.55"
             />
@@ -212,32 +221,50 @@ export function ChronosBackdrop() {
             y1="336"
             x2="300"
             y2="46"
-            stroke="#38BDF8"
+            stroke="var(--chrono-cyan)"
             strokeWidth="1.8"
             strokeLinecap="round"
           />
-          <circle cx="300" cy="300" r="9" stroke="#38BDF8" strokeWidth="1.8" />
-          <circle cx="300" cy="300" r="3.5" fill="#D4A843" />
+          <circle
+            cx="300"
+            cy="300"
+            r="9"
+            stroke="var(--chrono-cyan)"
+            strokeWidth="1.8"
+          />
+          <circle cx="300" cy="300" r="3.5" fill="var(--chrono-brass)" />
         </svg>
       </div>
 
       {/* Bottom-left Subtle Secondary Escapement Gear */}
       <svg
         viewBox="0 0 420 420"
-        className="animate-spin-chronos-reverse absolute -bottom-32 -left-28 h-[340px] w-[340px] opacity-[0.06] sm:h-[440px] sm:w-[440px]"
+        className="animate-spin-chronos-reverse absolute -bottom-32 -left-28 h-[340px] w-[340px] opacity-[0.08] sm:h-[440px] sm:w-[440px]"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <circle cx="210" cy="210" r="185" stroke="#D4A843" strokeWidth="1.4" />
+        <circle
+          cx="210"
+          cy="210"
+          r="185"
+          stroke="var(--chrono-brass)"
+          strokeWidth="1.4"
+        />
         <circle
           cx="210"
           cy="210"
           r="146"
-          stroke="#38BDF8"
+          stroke="var(--chrono-cyan)"
           strokeWidth="1"
           strokeDasharray="10 6"
         />
-        <circle cx="210" cy="210" r="92" stroke="#D4A843" strokeWidth="1.2" />
+        <circle
+          cx="210"
+          cy="210"
+          r="92"
+          stroke="var(--chrono-brass)"
+          strokeWidth="1.2"
+        />
         {Array.from({ length: 24 }).map((_, idx) => (
           <line
             key={idx}
@@ -246,7 +273,7 @@ export function ChronosBackdrop() {
             x2="210"
             y2="10"
             transform={`rotate(${idx * 15} 210 210)`}
-            stroke="#D4A843"
+            stroke="var(--chrono-brass)"
             strokeWidth="3"
           />
         ))}
