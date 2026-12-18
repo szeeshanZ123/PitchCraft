@@ -287,12 +287,12 @@ export interface SlideSpec {
 }
 
 export const PPT_CALLOUT_NOTES = {
-  spareSlideTitle: "+1 Optional Spare Slide",
+  spareSlideTitle: "+1 OPTIONAL SPARE SLIDE",
   spareSlideText:
-    "Need extra room for visuals, architecture, or wireframes? Teams may add 1 optional spare slide (maximum 9 slides total) before the final Thank You slide.",
-  blindJudgingTitle: "Blind Judging Rule",
+    "Need extra room for visuals, diagrams, or architecture? You may add 1 optional spare slide (max 9 slides total) before Thank You.",
+  blindJudgingTitle: "BLIND JUDGING RULE",
   blindJudgingText:
-    "Do NOT mention participant names or college name anywhere in your presentation — use Team Name & PS ID only.",
+    "Do NOT mention participant names or college name anywhere in your slides — use Team Name & PS ID only.",
 };
 
 export const PPT_SLIDE_STRUCTURE: SlideSpec[] = [
@@ -302,7 +302,7 @@ export const PPT_SLIDE_STRUCTURE: SlideSpec[] = [
     badge: "MANDATORY",
     requirement: "Mandatory",
     description:
-      "Display Team Name, Problem Statement ID (e.g., PC-AI-01), and Solution Title ONLY. Do not include participant names or college name.",
+      "Team Name, PS ID (e.g. PC-AI-01) & Solution Title ONLY. No personal or college names.",
   },
   {
     slideNumber: 2,
@@ -310,7 +310,7 @@ export const PPT_SLIDE_STRUCTURE: SlideSpec[] = [
     badge: "CORE SLIDE",
     requirement: "Core",
     description:
-      "Define who faces the problem, its real-world impact, and gaps in existing solutions.",
+      "Who faces the problem, real-world impact, and gaps in existing solutions.",
   },
   {
     slideNumber: 3,
@@ -318,7 +318,7 @@ export const PPT_SLIDE_STRUCTURE: SlideSpec[] = [
     badge: "CORE SLIDE",
     requirement: "Core",
     description:
-      "Present your core innovation, value proposition, and how it solves the problem.",
+      "Your core innovation, value proposition, and how it solves the problem.",
   },
   {
     slideNumber: 4,
@@ -326,7 +326,7 @@ export const PPT_SLIDE_STRUCTURE: SlideSpec[] = [
     badge: "CORE SLIDE",
     requirement: "Core",
     description:
-      "Show the end-to-end workflow diagram, tech stack, or data/ML pipeline.",
+      "End-to-end workflow diagram, tech stack, or data/ML pipeline.",
   },
   {
     slideNumber: 5,
@@ -334,15 +334,15 @@ export const PPT_SLIDE_STRUCTURE: SlideSpec[] = [
     badge: "CORE SLIDE",
     requirement: "Core",
     description:
-      "Highlight standout features, user benefits, and measurable real-world impact.",
+      "Standout features, user benefits, and measurable real-world impact.",
   },
   {
     slideNumber: 6,
-    title: "Prototype / Wireframes",
+    title: "Innovation & Uniqueness",
     badge: "CORE SLIDE",
     requirement: "Core",
     description:
-      "Showcase UI screens, dashboard mockups, or a visual walkthrough of your solution.",
+      "Core USPs, originality, and how your approach stands out from existing solutions.",
   },
   {
     slideNumber: 7,
@@ -350,7 +350,7 @@ export const PPT_SLIDE_STRUCTURE: SlideSpec[] = [
     badge: "CORE SLIDE",
     requirement: "Core",
     description:
-      "Cover implementation practicality, potential challenges, scalability, and future scope.",
+      "Implementation practicality, challenges, scalability, and future scope.",
   },
   {
     slideNumber: 8,
@@ -358,7 +358,7 @@ export const PPT_SLIDE_STRUCTURE: SlideSpec[] = [
     badge: "MANDATORY",
     requirement: "Mandatory",
     description:
-      "Closing slide displaying Team Name & PS ID only (ready for Judges' Q&A).",
+      "Closing slide with Team Name & PS ID only (ready for Judges' Q&A).",
   },
 ];
 

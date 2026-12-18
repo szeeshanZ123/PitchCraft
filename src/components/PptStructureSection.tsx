@@ -191,12 +191,12 @@ export function PptStructureSection() {
               {PPT_CALLOUT_NOTES.spareSlideTitle}
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-[var(--chrono-text-soft)] sm:text-sm">
-              Need extra room for visuals, architecture, or wireframes? Teams
-              may add{" "}
+              Need extra room for visuals, diagrams, or architecture? You may
+              add{" "}
               <strong className="text-[var(--chrono-text)]">
-                1 optional spare slide (maximum 9 slides total)
+                1 optional spare slide (max 9 slides total)
               </strong>{" "}
-              before the final Thank You slide.
+              before Thank You.
             </p>
           </div>
         </div>
@@ -212,7 +212,7 @@ export function PptStructureSection() {
               <strong className="font-bold">
                 NOT mention participant names or college name
               </strong>{" "}
-              anywhere in your presentation — use{" "}
+              anywhere in your slides — use{" "}
               <strong className="font-bold">Team Name &amp; PS ID only</strong>.
             </p>
           </div>
